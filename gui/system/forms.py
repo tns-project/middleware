@@ -26,14 +26,14 @@
 # $FreeBSD$
 #####################################################################
 
-from django.forms import ModelForm                             
 from django.shortcuts import render_to_response                
 from freenasUI.system.models import *                         
 from freenasUI.middleware.notifier import notifier
 from django.http import HttpResponseRedirect
 from django.utils.safestring import mark_safe
 from django.utils.encoding import force_unicode 
-from dojango.forms.models import ModelForm as ModelForm
+from freenasUI.common.forms import ModelForm
+from freenasUI.common.forms import Form
 from dojango.forms import fields, widgets 
 from dojango.forms.fields import BooleanField 
 
@@ -44,38 +44,6 @@ class SettingsForm(ModelForm):
         super(SettingsForm, self).save()
         notifier().reload("timeservices")
 
-class PasswordForm(ModelForm):
-    class Meta:
-        model = Password
-
 class AdvancedForm(ModelForm):
     class Meta:
         model = Advanced
-
-class EmailForm(ModelForm):
-    class Meta:
-        model = Email
-
-class ProxyForm(ModelForm):
-    class Meta:
-        model = Proxy
-
-class SwapForm(ModelForm):
-    class Meta:
-        model = Swap
-
-class CommandScriptsForm(ModelForm):
-    class Meta:
-        model = CommandScripts
-
-class CronJobForm(ModelForm):
-    class Meta:
-        model = CronJob
-
-class rcconfForm(ModelForm):
-    class Meta:
-        model = rcconf
-
-class sysctlForm(ModelForm):
-    class Meta:
-        model = sysctl
