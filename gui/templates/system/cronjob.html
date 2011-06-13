@@ -42,7 +42,7 @@
     {% endfor %}
     </table>
               <p class="btn">
-        <button id="de_button" dojoType="dijit.form.Button" type="button">
+        <button dojoType="dijit.form.Button" type="button">
             {% trans "Add CronJob" %}
             <script type="dojo/method" event="onClick" args="evt">
                 addObject('{% trans "Add CronJob"|force_escape %}', '{% url freeadmin_model_add app="system",model="CronJob" %}', [this,]);
