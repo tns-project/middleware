@@ -32,6 +32,9 @@ sysctl_opt() { echo y; }
 sysctl_help() { echo "Dump Sysctl Configuration"; }
 sysctl_func()
 {
+	section_header "/etc/sysctl.conf"
+	cat /etc/sysctl.conf
+	section_footer
 	section_header "sysctl -a"
 	sysctl -a
 	section_footer
