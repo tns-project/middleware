@@ -226,7 +226,6 @@ class Migration(SchemaMigration):
             'Meta': {'object_name': 'NFS'},
             'id': ('django.db.models.fields.AutoField', [], {'primary_key': 'True'}),
             'nfs_srv_allow_nonroot': ('django.db.models.fields.BooleanField', [], {'default': 'False'}),
-            'nfs_srv_async': ('django.db.models.fields.BooleanField', [], {'default': 'False'}),
             'nfs_srv_bindip': ('django.db.models.fields.CharField', [], {'max_length': '250', 'blank': 'True'}),
             'nfs_srv_servers': ('django.db.models.fields.PositiveIntegerField', [], {'default': '4'})
         },
