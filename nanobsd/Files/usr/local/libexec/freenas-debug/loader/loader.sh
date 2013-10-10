@@ -29,10 +29,11 @@
 
 loader_opt() { echo T; }
 loader_help() { echo "Loader Configuration Information"; }
+loader_directory() { echo "Loader"; }
 loader_func()
 {
 	section_header "/boot/loader.conf"
-	cat /boot/loader.conf
+	sc /boot/loader.conf
 	section_footer
 
 	section_header "kenv"
