@@ -5,6 +5,8 @@ from freenasUI.freeadmin.hook import AppHook
 
 class JailsHook(AppHook):
 
+    name = 'jails'
+
     def top_menu(self, request):
         return [
             {
