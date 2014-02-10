@@ -11,7 +11,7 @@ class Migration(DataMigration):
 
         # Adding field 'CARP.carp_interface'
         db.add_column('network_carp', 'carp_interface',
-                      self.gf('django.db.models.fields.related.ForeignKey')(default=1, to=orm['network.Interfaces'], unique=True),
+                      self.gf('django.db.models.fields.related.ForeignKey')(default=1, to=orm['network.Interfaces']),
                       keep_default=False)
 
         for o in orm['failover.CARP'].objects.all():
@@ -23,24 +23,10 @@ class Migration(DataMigration):
             o.carp_interface = iface
             o.save()
 
-        # Deleting field 'CARP.carp_v4netmaskbit'
-        db.delete_column('network_carp', 'carp_v4netmaskbit')
-
-        # Deleting field 'CARP.carp_v4address'
-        db.delete_column('network_carp', 'carp_v4address')
-
+        db.create_unique('network_carp', ['carp_interface_id'])
 
 
     def backwards(self, orm):
-        # Adding field 'CARP.carp_v4netmaskbit'
-        db.add_column('network_carp', 'carp_v4netmaskbit',
-                      self.gf('django.db.models.fields.CharField')(default='', max_length=3, blank=True),
-                      keep_default=False)
-
-        # Adding field 'CARP.carp_v4address'
-        db.add_column('network_carp', 'carp_v4address',
-                      self.gf('freenasUI.contrib.IPAddressField.IP4AddressField')(default='', blank=True),
-                      keep_default=False)
 
         # Deleting field 'CARP.carp_interface'
         db.delete_column('network_carp', 'carp_interface_id')
@@ -53,6 +39,8 @@ class Migration(DataMigration):
             'carp_pass': ('django.db.models.fields.CharField', [], {'max_length': '100'}),
             'carp_skew': ('django.db.models.fields.PositiveIntegerField', [], {'default': '0', 'null': 'True', 'blank': 'True'}),
             'carp_vhid': ('django.db.models.fields.PositiveIntegerField', [], {'unique': 'True'}),
+            'carp_v4address': ('freenasUI.contrib.IPAddressField.IP4AddressField', [], {'default': "''", 'blank': 'True'}),
+            'carp_v4netmaskbit': ('django.db.models.fields.CharField', [], {'default': "''", 'max_length': '3', 'blank': 'True'}),
             u'id': ('django.db.models.fields.AutoField', [], {'primary_key': 'True'})
         },
         u'failover.failover': {
@@ -65,11 +53,11 @@ class Migration(DataMigration):
         u'network.interfaces': {
             'Meta': {'ordering': "['int_interface']", 'object_name': 'Interfaces'},
             u'id': ('django.db.models.fields.AutoField', [], {'primary_key': 'True'}),
-            'int_dhcp': ('django.db.models.fields.BooleanField', [], {}),
+            'int_dhcp': ('django.db.models.fields.BooleanField', [], {'default': 'False'}),
             'int_interface': ('django.db.models.fields.CharField', [], {'max_length': '300'}),
             'int_ipv4address': ('freenasUI.contrib.IPAddressField.IPAddressField', [], {'default': "''", 'blank': 'True'}),
             'int_ipv6address': ('freenasUI.contrib.IPAddressField.IPAddressField', [], {'default': "''", 'blank': 'True'}),
-            'int_ipv6auto': ('django.db.models.fields.BooleanField', [], {}),
+            'int_ipv6auto': ('django.db.models.fields.BooleanField', [], {'default': 'False'}),
             'int_name': ('django.db.models.fields.CharField', [], {'max_length': "'120'"}),
             'int_options': ('django.db.models.fields.CharField', [], {'max_length': '120', 'blank': 'True'}),
             'int_v4netmaskbit': ('django.db.models.fields.CharField', [], {'default': "''", 'max_length': '3', 'blank': 'True'}),
