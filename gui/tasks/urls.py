@@ -28,6 +28,7 @@ from django.conf.urls import patterns
 
 
 urlpatterns = patterns(
-    '',
+    'freenasUI.tasks.views',
+    url(r'^$', 'home', name="tasks_home"),
 )
 
