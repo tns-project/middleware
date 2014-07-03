@@ -26,6 +26,23 @@
 #####################################################################
 from django.shortcuts import render
 
+from freenasUI.directoryservice.models import (
+    ActiveDirectory,
+    LDAP,
+    NIS,
+    NT4,
+)
+
 def directoryservice_home(request):
+
+    activedirectory = ActiveDirectory.objects.order_by("-id")[0]
+    ldap = LDAP.objects.order_by("-id")[0]
+    nis = NIS.objects.order_by("-id")[0]
+    nt4 = NT4.objects.order_by("-id")[0]
+
     return render(request, 'directoryservice/index.html', {
+        'activedirectory': activedirectory,
+        'ldap': ldap, 
+        'nis': nis, 
+        'nt4': nt4
     })
