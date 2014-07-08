@@ -1,4 +1,4 @@
-|100000000000026400000318EBB4C7DF_jpg|
+|INSERT COVER IMAGE HERE|
 
 
 
@@ -108,7 +108,7 @@ Windows® is a registered trademark of Microsoft Corporation in the United State
 **Typographic Conventions**
 
 
-The FreeNAS® 9.2.2 Users Guide uses the following typographic conventions:
+The FreeNAS® 9.3 Users Guide uses the following typographic conventions:
 
 **bold text:** represents a command written at the command line. In usage examples, the font is changed to Courier 10 with any command output displayed in
 unbolded text.
@@ -295,8 +295,7 @@ partition is used when you upgrade. This allows you to safely upgrade to a new i
 
 USB 3.0 support is disabled by default as it currently is not compatible with some hardware, including Haswell (Lynx point) chipsets. If you receive a
 "failed with error 19" message when trying to boot FreeNAS®, make sure that xHCI/USB3 is disabled in the system BIOS. While this will downclock the USB
-ports to 2.0, the bootup and shutdown times will not be significantly different. To see if USB 3.0 support works with your hardware, create a
-`Tunable <#1.4.9.Tunables|outline>`_
+ports to 2.0, the bootup and shutdown times will not be significantly different. To see if USB 3.0 support works with your hardware, create a Tunable
 named *xhci_load*, set its value to *YES*, and reboot the system.
 
 It is highly recommended that when using a USB stick, that only name brand USB sticks are used as off-brand sticks may not be fully compatible with FreeNAS®.
@@ -308,11 +307,9 @@ Storage Disks and Controllers
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The
-`Disk section <http://www.freebsd.org/releases/9.2R/hardware.html#DISK>`_
+`Disk section <http://www.freebsd.org/releases/9.3R/hardware.html#DISK>`_
 of the FreeBSD Hardware List lists the supported disk controllers. In addition, support for 3ware 6gbps RAID controllers has been added along with the CLI
-utility
-`tw_cli <#1.11.6.tw_cli|outline>`_
-for managing 3ware RAID controllers.
+utility **tw_cli**_for managing 3ware RAID controllers.
 
 FreeNAS® supports hot pluggable drives. Make sure that AHCI is enabled in the BIOS. Note that hot plugging is **not the same** as a hot spare, which is not
 supported at this time.
@@ -363,15 +360,15 @@ Network Interfaces
 ^^^^^^^^^^^^^^^^^^
 
 The
-`Ethernet section <http://www.freebsd.org/releases/9.2R/hardware.html#ETHERNET>`_
+`Ethernet section <http://www.freebsd.org/releases/9.3R/hardware.html#ETHERNET>`_
 of the FreeBSD Hardware Notes indicates which interfaces are supported by each driver. While many interfaces are supported, FreeNAS® users have seen the best
 performance from Intel and Chelsio interfaces, so consider these brands if you are purchasing a new interface. Realteks will perform poorly under CPU load as
 interfaces with these chipsets do not provide their own processors.
 
 At a minimum you will want to use a GigE interface. While GigE interfaces and switches are affordable for home use, it should be noted that modern disks can
 easily saturate 110 MB/s. If you require a higher network throughput, you can bond multiple GigE cards together using the LACP type of
-`Link Aggregation <#1.5.3.Link Aggregations|outline>`_
-. However, any switches will need to support LACP which means you will need a more expensive managed switch rather than a home user grade switch.
+Link Aggregation. However, any switches will need to support LACP which means you will need a more expensive managed switch rather than a home user grade
+switch.
 
 If network performance is a requirement and you have some money to spend, use 10 GigE interfaces and a managed switch. If you are purchasing a managed switch,
 consider one that supports LACP and jumbo frames as both can be used to increase network throughput.
@@ -393,10 +390,7 @@ indicates that WOL is supported for the *re0* interface::
  options=42098<VLAN_MTU,VLAN_HWTAGGING,VLAN_HWCSUM,WOL_MAGIC,VLAN_HWTSO>
  capabilities=5399b<RXCSUM,TXCSUM,VLAN_MTU,VLAN_HWTAGGING,VLAN_HWCSUM,TSO4,WOL_UCAST,WOL_MCAST, WOL_MAGIC,VLAN_HWFILTER,VLAN_H WTSO>
 
-If you find that WOL support is indicated but not working for a particular interface,
-`submit a bug  <#1.12.3.Support Database|outline>`_
-`report <#1.13.2.Submit Bug Reports|outline>`_
-.
+If you find that WOL support is indicated but not working for a particular interface, submit a bug report.
 
 RAID Overview
 ^^^^^^^^^^^^^
@@ -466,21 +460,7 @@ When determining the type of RAIDZ to use, consider whether your goal is to maxi
 
 For better performance, a mirror is strongly favored over any RAIDZ, particularly for large, uncacheable, random read loads.
 
-When determining how many disks to use in a RAIDZ, the following configurations provide optimal performance. Array sizes beyond 12 disks are not recommended.
-
-*   Start a RAIDZ1 at at 3, 5, or 9 disks.
-
-
-
-*   Start a RAIDZ2 at 4, 6, or 10 disks.
-
-
-
-*   Start a RAIDZ3 at 5, 7, or 11 disks.
-
-
-
-The recommended number of disks per group is between 3 and 9. If you have more disks, use multiple groups.
+Array sizes beyond 12 disks are not recommended. The recommended number of disks per group is between 3 and 9. If you have more disks, use multiple groups.
 
 The following resources can also help you determine the RAID configuration best suited to your storage needs:
 
@@ -499,11 +479,7 @@ The following resources can also help you determine the RAID configuration best 
 
 
 **NOTE: NO RAID SOLUTION PROVIDES A REPLACEMENT FOR A RELIABLE BACKUP STRATEGY. BAD STUFF CAN STILL HAPPEN AND YOU WILL BE GLAD THAT YOU BACKED UP YOUR DATA WHEN IT DOES.**
-See
-`Periodic Snapshot Tasks <#1.6.1.Periodic Snapshot Tasks|outline>`_
-and
-`Replication Tasks <#1.6.2.Replication Tasks|outline>`_
-if you would like to use ZFS snapshots and rsync as part of your backup strategy.
+See Periodic Snapshot Tasks and Replication Tasks if you would like to use ZFS snapshots and rsync as part of your backup strategy.
 
 ZFS Overview
 ^^^^^^^^^^^^
@@ -541,13 +517,11 @@ provides an excellent starting point to learn about its features. These resource
 The following is a glossary of terms used by ZFS:
 
 **Pool:** a collection of devices that provides physical storage and data replication managed by ZFS. This pooled storage model eliminates the concept of
-volumes and the associated problems of partitions, provisioning, wasted bandwidth and stranded storage. In FreeNAS®,
-`ZFS Volume Manager <#1.6.3.4.ZFS Volume Manager|outline>`_
-is used to create ZFS pools.
+volumes and the associated problems of partitions, provisioning, wasted bandwidth and stranded storage. In FreeNAS®, ZFS Volume Manager is used to create ZFS
+pools.
 
-**Dataset:** once a pool is created, it can be
-`divided into datasets <#1.6.3.6.Creating ZFS Datasets|outline>`_
-. A dataset is similar to a folder in that it supports permissions. A dataset is also similar to a filesystem in that you can set properties such as quotas
+**Dataset:** once a pool is created, it can be divided into datasets. A dataset is similar to a folder in that it supports permissions. A dataset is also
+similar to a filesystem in that you can set properties such as quotas
 and compression.
 
 **Zvol:** ZFS storage pools can provide volumes for applications that need raw-device semantics such as swap devices or iSCSI device extents. In other words,
@@ -579,8 +553,7 @@ have the needed RAM it will panic, with the only solution being to add more RAM 
 `ZFS Intent Log <http://blogs.oracle.com/realneel/entry/the_zfs_intent_log>`_
 ) is effectively a filesystem journal that manages writes. The ZIL is a temporary storage area for sync writes until they are written asynchronously to the
 ZFS pool. If the system has many sync writes, such as from a database server, performance can be increased by adding a dedicated log device (slog) using
-`ZFS Volume Manager <#1.6.3.4.ZFS Volume Manager|outline>`_
-. If the system has few sync writes, a slog will not speed up writes to the pool. A more detailed explanation can be found in this
+ZFS Volume Manager. If the system has few sync writes, a slog will not speed up writes to the pool. A more detailed explanation can be found in this
 `forum post <http://forums.freenas.org/threads/some-insights-into-slog-zil-with-zfs-on-freenas.13633/>`_
 .
 
@@ -591,9 +564,7 @@ dataset using
 `zfs(8) <http://www.freebsd.org/cgi/man.cgi?query=zfs>`_
 instead.
 
-The **zilstat** utility can be run from
-`Shell <#1.11.2.Shell|outline>`_
-to help determine if the system would benefit from a dedicated ZIL device. See
+The **zilstat** utility can be run from Shell to help determine if the system would benefit from a dedicated ZIL device. See
 `this website <http://www.richardelling.com/Home/scripts-and-programs-1/zilstat>`_
 for usage information.
 
@@ -601,10 +572,8 @@ If you decide to create a dedicated log device to speed up NFS writes, the SSD c
 capacity. The log device **should be mirrored on a ZFSv15 pool because if one of the log devices fails, the pool is unrecoverable** and the pool must be
 recreated and the data restored from a backup. The log device does not need to be mirrored on a ZFSv28 pool as the system will revert to using the ZIL if the
 log device fails and only the data in the device which had not been written to the pool will be lost (typically the last few seconds of writes). You can
-replace the lost log device in the
-`View Volumes <#1.6.3.9.Viewing Volumes|outline>`_
-→ Volume Status screen. Note that a dedicated log device can not be shared between ZFS pools and that the same device cannot hold both a log and a cache
-device.
+replace the lost log device in the View Volumes → Volume Status screen. Note that a dedicated log device can not be shared between ZFS pools and that the
+same device cannot hold both a log and a cache device.
 
 `L2ARC <https://blogs.oracle.com/brendan/entry/test>`_
 **:** ZFS uses a RAM cache to reduce read latency. If an SSD is dedicated as a cache device, it is known as an L2ARC and ZFS uses it to store more reads which
@@ -613,15 +582,10 @@ ZFS uses RAM to track the contents of L2ARC. RAM is always faster than disks, so
 benefit from a L2ARC device.
 
 If you have a lot of applications that do large amounts of random reads, on a dataset small enough to fit into the L2ARC, read performance may be increased by
-adding a dedicated cache device using
-`ZFS  <#1.6.3.4.ZFS Volume Manager|outline>`_
-`Volume Manager <#1.6.3.4.ZFS Volume Manager|outline>`_
-. SSD cache devices only help if your working set is larger than system RAM, but small enough that a significant percentage of it will fit on the SSD.
-After adding an L2ARC, monitor its effectiveness using tools such as
-`arcstat <#1.12.4.arcstat|outline>`_
-. If you need to increase the size of an existing L2ARC, you can stripe another cache device by
-`adding another device <#1.6.3.5.Extending a ZFS Volume|outline>`_
-. The GUI will always stripe L2ARC, not mirror it, as the contents of L2ARC are recreated at boot.
+adding a dedicated cache device using ZFS Volume Manager. SSD cache devices only help if your working set is larger than system RAM, but small enough that a
+significant percentage of it will fit on the SSD. After adding an L2ARC, monitor its effectiveness using tools such as
+**arcstat**. If you need to increase the size of an existing L2ARC, you can stripe another cache device by
+adding another device using ZFS Volume Manager_. The GUI will always stripe L2ARC, not mirror it, as the contents of L2ARC are recreated at boot.
 
 Losing an L2ARC device will not affect the integrity of the pool, but may have an impact on read performance, depending upon the workload and the ratio of
 dataset size to cache size. Note that a dedicated L2ARC device can not be shared between ZFS pools.
@@ -636,58 +600,52 @@ Before installing, it is important to remember that the FreeNAS® operating syst
 
 This section describes the following:
 
-*   `Getting FreeNAS® <#1.2.1.Getting FreeNAS™|outline>`_
+*   Getting FreeNAS®
 
 
 
-*   `FreeNAS® in a Virtual Environment <#1.2.2.FreeNAS® in a Virtual Environment|outline>`_
+*   FreeNAS® in a Virtual Environment
 
 
 
-*   `Installing from CDROM <#1.2.3.Installing from CDROM|outline>`_
+*   Installing from CDROM
 
 
 
-*   `Burning an IMG File <#1.2.4.Burning an IMG File|outline>`_
+*   Burning an IMG File
 
 
 
-*   `Initial Setup <#1.2.5.Initial Setup|outline>`_
+*   Initial Setup
 
 
 
 
-*   `Upgrading F <#1.2.6.Upgrading FreeNAS™  |outline>`_
-    `reeNAS® <#1.2.6.Upgrading FreeNAS™  |outline>`_
+*   Upgrading FreeNAS®
 
 
 
 Getting FreeNAS®
 ~~~~~~~~~~~~~~~~
 
-FreeNAS® 9.2.2 can be downloaded from
+FreeNAS® 9.3 can be downloaded from
 `http://download.freenas.org/ <http://download.freenas.org/>`_
 .
 
 The download page contains the following types of files. Download one file that meets your needs:
 
-*   **CD Installer:** this is a bootable installer that can be written to CDROM. This is described in more detail in
-    `Installing from CDROM <#1.2.3.Installing from CDROM|outline>`_
-    .
+*   **CD Installer:** this is a bootable installer that can be written to CDROM. This is described in more detail in Installing from CDROM.
 
 
 
-*   **Disk Image:** this is a compressed image of the operating system that needs to be written to a USB or compact flash device.
-    `Burning an IMG File <#1.2.4.Burning an IMG File|outline>`_
+*   **Disk Image:** this is a compressed image of the operating system that needs to be written to a USB or compact flash device. Burning an IMG File
     describes how to write the image.
 
 
 
 *   **GUI Upgrade or Legacy Upgrade:** this is a compressed firmware upgrade image. If your intent is to upgrade FreeNAS®, download the correct file for
-    your architecture and version and see the section on
-    `Upgrading FreeNAS® <#1.2.6.Upgrading FreeNAS®  |outline>`_
-    . Download the GUI Upgrade if you are upgrading from version 8.2.0-BETA3 through 9.1.0. Download the legacy upgrade if you are upgrading from version
-    8.0.1BETA3 through 8.2.0-BETA2.
+    your architecture and version and see the section on Upgrading FreeNAS®. Download the GUI Upgrade if you are upgrading from version 8.2.0-BETA3 through
+    9.1.0. Download the legacy upgrade if you are upgrading from version 8.0.1BETA3 through 8.2.0-BETA2.
 
 
 
@@ -800,9 +758,7 @@ Select one of the following types:
 
 
 
-*   **VMDK:** select this option if you converted the *.img* file to VMDK format using the instructions in
-    `Running FreeNAS® from a USB Image <#1.2.2.1.4.Running FreeNAS™ from a USB Image|outline>`_
-    .
+*   **VMDK:** select this option if you converted the *.img* file to VMDK format using the instructions in Running FreeNAS® from a USB Image.
 
 
 
@@ -874,10 +830,9 @@ To configure the network adapter, go to Settings → Network. In the “Attached
 the physical interface from the “Name” drop-down menu. In the example shown in Figure 2.2k, the Intel Pro/1000 Ethernet card is attached to the network
 and has a device name of *re0*.
 
-Once your configuration is complete, click the “Start” arrow. If you configured the ISO, install FreeNAS® as described in
-`Installing from CDROM <#1.2.3.Installing from CDROM|outline>`_
-. Once FreeNAS® is installed, press F12 to access the boot menu in order to select the primary hard disk as the boot option. You can permanently boot from
-disk by removing the CD/DVD device in “Storage” or by unchecking CD/DVD-ROM in the “Boot Order” section of “System”.
+Once your configuration is complete, click the “Start” arrow. If you configured the ISO, install FreeNAS® as described in Installing from CDROM. Once
+FreeNAS® is installed, press F12 to access the boot menu in order to select the primary hard disk as the boot option. You can permanently boot from disk by
+removing the CD/DVD device in “Storage” or by unchecking CD/DVD-ROM in the “Boot Order” section of “System”.
 
 If you configured the VMDK, the virtual machine will boot directly into FreeNAS®.
 
@@ -893,16 +848,15 @@ If you will be running FreeNAS® from an *.img.xz* file instead of installing it
 `Oracle VM VirtualBox Extension Pack <https://www.virtualbox.org/wiki/Downloads>`_
 that matches your version of VirtualBox. The extension pack enables USB support.
 
-Next, uncompress and burn the FreeNAS® *.img.xz* file using the instructions at
-`Burning an Image File <#1.2.4.Burning an IMG File|outline>`_
-. Once the image is burned to the USB device, leave the device inserted.
+Next, uncompress and burn the FreeNAS® *.img.xz* file using the instructions at Burning an Image File. Once the image is burned to the USB device, leave the
+device inserted.
 
 The VirtualBox GUI does not automatically provide a way to select a USB device to boot from. However, you can use a command line utility to link the USB
 device to a *.vmdk* file so that it can be selected as a boot device. To do this on a Windows system, open a command prompt in administrative mode
 (right-click **cmd** from the Run menu and select Run as administrator), and run the commands shown in Figure 2.2l. Before running these commands, verify the
 physical drive number from Start menu → right-click Computer → Manage → Storage → Disk Management. If the USB drive is different than Disk 1,
-change the number in *\\.\PhysicalDrive1* to match the disk number. You can also specify where to save the .*vmdk* file. Make sure that the security tab of
-the saved file gives “Full control” permissions to Users so that the file can be accessed by VirtualBox.
+change the number in *\\.\PhysicalDrive1* to match the disk number. You can also specify where to save the
+.*vmdk* file. Make sure that the security tab of the saved file gives “Full control” permissions to Users so that the file can be accessed by VirtualBox.
 
 **Figure 2.2l: Creating the vmdk File in Windows**
 
@@ -1005,9 +959,7 @@ similar to Figure 2.3d.
 
 Press enter to return to the first menu, seen in Figure 2.3a. Highlight “3 Reboot System” and press enter. Remove the CDROM. If you installed onto a USB
 thumb drive, leave the thumb drive inserted. Make sure that the device you installed to is listed as the first boot entry in the BIOS so that the system will
-boot from it. FreeNAS® should now be able to boot into the Console setup menu described in
-`Initial Setup <#1.2.5.Initial Setup|outline>`_
-.
+boot from it. FreeNAS® should now be able to boot into the Console setup menu described in Initial Setup.
 
 **Figure 2.3b: Selecting Which Drive to Install Into**
 
@@ -1034,16 +986,10 @@ supported at this time.
 
 **DANGER!** The **dd** command demonstrated in this section is very powerful and can destroy any existing data on the specified device. Be
 **very sure** that you know the device name to write to and that you do not typo the device name when using **dd**! If you are uncomfortable writing the image
-yourself, download the *.iso* file instead and use the instructions in
-`Installing from CDROM <#1.2.3.Installing from CDROM|outline>`_
-.
+yourself, download the *.iso* file instead and use the instructions in Installing from CDROM.
 
 Once you have written the image to the device, make sure the boot order in the BIOS is set to boot from that device and boot the system. It should boot into
-the Console setup menu described in
-`Initial Setup <#1.2.5.Initial Setup|outline>`_
-. If it does not, try the suggestions in the
-`Troubleshooting <#1.2.4.4.Troubleshooting|outline>`_
-section.
+the Console setup menu described in Initial Setup. If it does not, try the suggestions in the Troubleshooting section.
 
 Using xzcat and dd on a FreeBSD or Linux System
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1054,7 +1000,7 @@ file and the device name representing the device to write to on your system.
 
 **Example 2.4a: Writing the Image to a USB Thumb Drive**
 ::
- xzcat FreeNAS-9.2.2-RELEASE-x64.img.xz | dd of=/dev/da0 bs=64k
+ xzcat FreeNAS-9.3-RELEASE-x64.img.xz | dd of=/dev/da0 bs=64k
  0+244141 records in
  0+244141 records out
  2000000000 bytes transferred in 596.039857 secs (3355480 bytes/sec)
@@ -1140,13 +1086,12 @@ Substitute the name of your uncompressed file and the correct path to your USB t
  diskutil unmountDisk /dev/disk1
  Unmount of all volumes on disk1 was successful
 
- dd if=FreeNAS-9.2.2-RELEASE-x64.img of=/dev/disk1 bs=64k
+ dd if=FreeNAS-9.3-RELEASE-x64.img of=/dev/disk1 bs=64k
 
-**NOTE:** 
-if you get the error “Resource busy” when you run the **dd** 
-command, go to Applications → Utilities → Disk Utility, find your USB thumb drive, and click on its partitions to make sure all of them are unmounted.
-If you get the error “dd: /dev/disk1: Permission denied”, run the **dd** command by typing
-**sudo dd if=FreeNAS-9.2.2-RELEASE-x64.img of=/dev/disk1 bs=64k**, which will prompt for your password.
+**NOTE:** if you get the error “Resource busy” when you run the
+**dd** command, go to Applications → Utilities → Disk Utility, find your USB thumb drive, and click on its partitions to make sure all of them are
+unmounted. If you get the error “dd: /dev/disk1: Permission denied”, run the **dd** command by typing
+**sudo dd if=FreeNAS-9.3-RELEASE-x64.img of=/dev/disk1 bs=64k**, which will prompt for your password.
 
 
 The **dd** command will take some minutes to complete. Wait until you get a prompt back and a message that displays how long it took to write the image to the
@@ -1211,11 +1156,8 @@ When you boot into FreeNAS®, the Console Setup, shown in Figure 2.5a, will appe
 system's keyboard and monitor, this Console Setup menu can be used to administer the system should the administrative GUI become inaccessible.
 
 **NOTE:** you can access the Console Setup menu from within the FreeNAS® GUI by typing
-**/etc/netcli** from
-`Shell <#1.9.2.Shell|outline>`_
-. You can disable the Console Setup menu by unchecking the "Enable Console Menu" in System → Settings →
-`Advanced <#1.4.6.2.Advanced Tab|outline>`_
-.
+**/etc/netcli** from Shell. You can disable the Console Setup menu by unchecking the "Enable Console Menu" in System → Settings →
+Advanced.
 
 **Figure 2.5a: FreeNAS® Console Setup Menu**
 
@@ -1226,13 +1168,9 @@ This menu provides the following options:
 
 **1) Configure Network Interfaces:** provides a configuration wizard to configure the system's network interfaces.
 
-**2) Configure Link Aggregation:** allows you to either create a new
-`link aggregation <#1.5.3.Link Aggregations|outline>`_
-or to delete an existing link aggregation.
+**2) Configure Link Aggregation:** allows you to either create a new link aggregation or to delete an existing link aggregation.
 
-**3) Configure VLAN Interface:** used to create or delete a
-`VLAN <#1.5.6.VLANs|outline>`_
-interface.
+**3) Configure VLAN Interface:** used to create or delete a VLAN interface.
 
 **4) Configure Default Route:** used to set the IPv4 or IPv6 default gateway. When prompted, input the IP address of the default gateway.
 
@@ -1336,10 +1274,7 @@ indicate that your current version requires an ISO upgrade, you can use either u
 
 When upgrading, **be aware of the following caveats:**
 
-*   Neither upgrade method can be used to migrate from FreeNAS 0.7x. Instead, install FreeNAS® and either
-    `auto-import <#1.6.3.1.Auto Importing Volumes|outline>`_
-    supported software RAID or
-    `import <#1.6.3.2.Importing Volumes|outline>`_
+*   Neither upgrade method can be used to migrate from FreeNAS 0.7x. Instead, install FreeNAS® and either auto-import supported software RAID or import
     supported filesystems. You will need to recreate your configuration as the installation process will not import 0.7 configuration settings.
 
 
@@ -1362,9 +1297,7 @@ Before upgrading the system, perform the following steps:
 
 
 
-#.  If any volumes are encrypted, make sure that you have
-    `set the passphrase and have copies of the encryption key and the latest recovery key <#1.6.3.4.2.Creating an Encrypted Volume|outline>`_
-    .
+#.  If any volumes are encrypted, make sure that you have set the passphrase and have copies of the encryption key and the latest recovery key.
 
 
 
@@ -1495,9 +1428,7 @@ If this does not fix the problem, go into option “9) Shell” and read the sys
 
 If the database upgrade failed, a file called */data/upgrade-failed* should be created with the details.
 
-If the problem is not obvious or you are unsure how to fix it, see
-`FreeNAS® Support Resources <#1.12.FreeNAS® Support Resources|outline>`_
-.
+If the problem is not obvious or you are unsure how to fix it, see FreeNAS® Support Resources.
 
 FreeNAS® supports two operating systems on the operating system device: the current operating system and, if you have performed an upgrade, the previously
 installed version of the operating system. This allows you to reboot into the previous version should you experience a problem with the upgraded version.
@@ -1521,30 +1452,22 @@ If the upgrade completely fails, don't panic. The data is still on your disks an
 
 
 
-#.  Import your volumes in Storage →
-    `Auto Import Volume <#1.6.3.1.Auto Importing Volumes|outline>`_
-    .
+#.  Import your volumes in Storage → Auto Import Volume.
 
 
 
-#.  Restore the configuration in System → Settings →
-    `Upload Config <#1.4.6.1.General Tab|outline>`_
-    .
+#.  Restore the configuration in System → Settings → Upload Config.
 
 
 
 Upgrading a ZFS Pool
 ^^^^^^^^^^^^^^^^^^^^
 
-ZFS pools that are created using
-`ZFS Volume Manager <#1.6.3.4.ZFS Volume Manager|outline>`_
-on FreeNAS® 9.x have
+ZFS pools that are created using ZFS Volume Manager on FreeNAS® 9.x have
 `ZFS feature flags <http://blog.vx.sk/archives/35-New-features-in-open-source-ZFS.html>`_
 enabled. Feature flags are sometimes referred to as ZFS version 5000. ZFS pools that were created in FreeNAS® 8.3.x use ZFSv28. Any ZFS pools that were
-created in any previous 8.x versions of FreeNAS® use ZFSv15. If you
-`auto-import <#1.6.3.1.Auto Importing Volumes|outline>`_
-a ZFS pool from any 8.x version, it will remain at its original ZFS version unless you upgrade the pool. This means that the pool will not understand any
-feature flags, such as LZ4 compression, until the pool is upgraded.
+created in any previous 8.x versions of FreeNAS® use ZFSv15. If you auto-import a ZFS pool from any 8.x version, it will remain at its original ZFS version
+unless you upgrade the pool. This means that the pool will not understand any feature flags, such as LZ4 compression, until the pool is upgraded.
 
 If you wish to upgrade an existing ZFSv15 or ZFSv28 pool, be aware of the following caveats first:
 
@@ -1563,10 +1486,8 @@ If you wish to upgrade an existing ZFSv15 or ZFSv28 pool, be aware of the follow
 
 
 
-To perform the ZFS version upgrade, open
-`Shell <#1.9.2.Shell|outline>`_
-.
-The following commands will determine the pool state and version. In this example, the pool name is *volume1* and the ZFS version is 28.::
+To perform the ZFS version upgrade, open Shell. The following commands will determine the pool state and version. In this example, the pool name is *volume1*
+and the ZFS version is 28.::
 
 
  zpool status
@@ -1665,15 +1586,13 @@ Quick Start Guide
 ~~~~~~~~~~~~~~~~~
 
 This section demonstrates the initial preparation that should be performed before you start to configure the FreeNAS® system. It then provides an overview of
-the configuration workflow along with pointers to the section in the 9.2.2 Users Guide that contains the details and configuration examples for each step in
 the configuration workflow.
 
 Set the Root Password
 ^^^^^^^^^^^^^^^^^^^^^
 
-The first time you access the FreeNAS® administrative interface, a pop-up window will prompt you to set the
-*root*
-password. You should set a hard to guess password as anyone who knows this password can gain access to the FreeNAS® administrative GUI.
+The first time you access the FreeNAS® administrative interface, a pop-up window will prompt you to set the *root* password. You should set a hard to guess
+password as anyone who knows this password can gain access to the FreeNAS® administrative GUI.
 
 **NOTE:** for security reasons, the SSH service and *root* SSH logins are disabled by default. Unless these are set, the only way to access a shell as
 *root* is to gain physical access to the console menu or to access the web shell within the administrative GUI. This means that the FreeNAS® system should be
@@ -1687,20 +1606,15 @@ FreeNAS® provides an Alert icon in the upper right corner to provide a visual i
 automatically emails the *root* user account whenever an alert is issued. FreeNAS® also sends a daily email to the
 *root * user which should be read in order to determine the overall health of the system.
 
-To set the email address for the *root* account, go to Account →
-`Users <#1.3.2.3.Users|outline>`_
-→ View Users. Click the Change E-mail button associated with the *root* user account and input the email address of the person to receive the
-administrative emails.
+To set the email address for the *root* account, go to Account → Users → View Users. Click the Change E-mail button associated with the
+*root* user account and input the email address of the person to receive the administrative emails.
 
 Enable Console Logging
 ^^^^^^^^^^^^^^^^^^^^^^
 
-To view system messages within the graphical administrative interface, go to System → Settings →
-`Advanced <#1.4.6.2.Advanced Tab|outline>`_
-. Check the box “Show console messages in the footer” and click Save. The output of
-**tail -f /var/log/messages**
-will now be displayed at the bottom of the screen. If you click the console messages area, it will pop-up as a window, allowing you to scroll through the
-output and to copy its contents.
+To view system messages within the graphical administrative interface, go to System → Settings → Advanced. Check the box “Show console messages in
+the footer” and click Save. The output of **tail -f /var/log/messages** will now be displayed at the bottom of the screen. If you click the console
+messages area, it will pop-up as a window, allowing you to scroll through the output and to copy its contents.
 
 You are now ready to start configuring the FreeNAS® system. Typically, the configuration workflow will use the following steps in their listed order.
 
@@ -1717,42 +1631,31 @@ options are available:
 
 
 #.  Auto-import an existing ZFS disk, stripe, mirror, RAIDZ1, RAIDZ2, or RAIDZ3 in Storage → Volumes → Auto Import Volume. Auto-importing is described
-    in more detail in
-    `Auto Importing  <#1.6.3.1.Auto Importing Volumes|outline>`_
-    `Volumes <#1.6.3.1.Auto Importing Volumes|outline>`_
-    .
+    in more detail in Auto Importing_Volumes.
 
 
 
 #.  Import a disk that is formatted with UFS, NTFS, MSDOS, or EXT2 in Storage → Volumes → Import Volume. This is described in more detail in
-    `Importing Volumes <#1.6.3.2.Importing Volumes|outline>`_
-    .
+    Importing Volumes.
 
 
 
-#.  Format disk(s) with UFS and optionally create a gstripe (RAID0), gmirror (RAID1), or graid3 (RAID3) in Storage → Volumes →
-    `UFS Volume Manager <#1.6.3.3.UFS Volume Manager|outline>`_
-    .
+#.  Format disk(s) with UFS and optionally create a gstripe (RAID0), gmirror (RAID1), or graid3 (RAID3) in Storage → Volumes → UFS Volume Manager.
 
 
 
-#.  Format disk(s) with ZFS and optionally create a stripe, mirror, RAIDZ1, RAIDZ2, or RAIDZ3 in Storage → Volumes →
-    `ZFS Volume Manager <#1.6.3.4.ZFS Volume Manager|outline>`_
-    .
+#.  Format disk(s) with ZFS and optionally create a stripe, mirror, RAIDZ1, RAIDZ2, or RAIDZ3 in Storage → Volumes → ZFS Volume Manager.
 
 
 
 If you format your disk(s) with ZFS, additional options are available:
 
-#.  Divide the ZFS pool into datasets to provide more flexibility when configuring user access to data. Dataset creation is described in
-    `Creating ZFS Datasets <#1.6.3.5.Creating ZFS Datasets|outline>`_
-    .
+#.  Divide the ZFS pool into datasets to provide more flexibility when configuring user access to data. Dataset creation is described in Creating ZFS
+    Datasets.
 
 
 
-#.  Create a Zvol to be used when configuring an iSCSI device extent. Zvol creation is described in
-    `Creating a zvol <#1.6.3.6.Creating a zvol|outline>`_
-    .
+#.  Create a Zvol to be used when configuring an iSCSI device extent. Zvol creation is described in Creating a zvol.
 
 
 
@@ -1780,23 +1683,15 @@ FreeNAS® supports a variety of user access scenarios:
 When configuring your FreeNAS® system, **select one of the following,** depending upon whether or not the network has an existing OpenLDAP or Active
 Directory domain. OpenLDAP and Active Directory are mutually exclusive, meaning that you can not use both but must choose one or the other.
 
-#.  Manually create users and groups. User management is described in
-    `Users <#1.3.2.3.Users|outline>`_
-    and group management is described in
-    `Groups <#1.3.2.2.Groups|outline>`_
-    .
+#.  Manually create users and groups. User management is described in Users and group management is described in Groups.
 
 
 
-#.  Import existing Active Directory account information using the instructions in
-    `Active Directory <#1.8.2.Active Directory|outline>`_
-    .
+#.  Import existing Active Directory account information using the instructions in Active Directory.
 
 
 
-#.  Import existing OpenLDAP account information using the instructions in
-    `LDAP <#1.8.8.LDAP|outline>`_
-    .
+#.  Import existing OpenLDAP account information using the instructions in LDAP.
 
 
 
@@ -1824,51 +1719,35 @@ FreeNAS® supports several types of shares and sharing services for providing st
 create depends upon the operating system(s) running in your network, your security requirements, and expectations for network transfer speeds. The following
 types of shares and services are available:
 
-*   **Apple (AFP):**
-    FreeNAS® uses Netatalk to provide sharing services to Apple clients. This type of share is a good choice if all of your computers run Mac OS X.
-    Configuration examples can be found in
-    `section 7.1 <#1.7.1.Apple (AFP) Shares|outline>`_
-    .
+*   **Apple (AFP):** FreeNAS® uses Netatalk to provide sharing services to Apple clients. This type of share is a good choice if all of your computers run
+    Mac OS X. Configuration examples can be found in Apple (AFP) Shares.
 
 
 
-*   **Unix (NFS):**
-    this type of share is accessible by Mac OS X, Linux, BSD, and professional/enterprise versions of Windows. It is a good choice if there are many different
-    operating systems in your network. Configuration examples can be found in
-    `section 7.2 <#1.7.2.Unix (NFS) Shares|outline>`_
-    .
+*   **Unix (NFS):** this type of share is accessible by Mac OS X, Linux, BSD, and professional/enterprise versions of Windows. It is a good choice if there
+    are many different operating systems in your network. Configuration examples can be found in Unix (NFS) Shares.
 
 
 
-*   **Windows (CIFS):**
-    FreeNAS® uses Samba to provide the SMB/CIFS sharing service. This type of share is accessible by Windows, Mac OS X, Linux, and BSD computers, but it is
-    slower than an NFS share. If your network contains only Windows systems, this is a good choice. Configuration examples can be found in
-    `section 7.3 <#1.7.3.Windows (CIFS) Shares|outline>`_
-    .
+*   **Windows (CIFS):** FreeNAS® uses Samba to provide the SMB/CIFS sharing service. This type of share is accessible by Windows, Mac OS X, Linux, and BSD
+    computers, but it is slower than an NFS share. If your network contains only Windows systems, this is a good choice. Configuration examples can be found
+    in Windows (CIFS) Shares.
 
 
 
 
-*   **FTP:**
-    this service provides fast access from any operating system, using a cross-platform FTP and file manager client application such as Filezilla. FreeNAS®
-    supports encryption and chroot for FTP. Configuration examples can be found in
-    `section 8.6 <#1.8.6. FTP|outline>`_
-    .
+*   **FTP:** this service provides fast access from any operating system, using a cross-platform FTP and file manager client application such as Filezilla.
+    FreeNAS® supports encryption and chroot for FTP. Configuration examples can be found in FTP.
 
 
 
-*   **SSH:**
-    this service provides encrypted connections from any operating system using SSH command line utilities or the graphical WinSCP application for Windows
-    clients. Configuration examples can be found in
-    `section 8.12 <#1.8.12.SSH|outline>`_
-    .
+*   **SSH:** this service provides encrypted connections from any operating system using SSH command line utilities or the graphical WinSCP application for
+    Windows clients. Configuration examples can be found in SSH.
 
 
 
-*   **iSCSI:**
-    FreeNAS® uses istgt to export virtual disk drives that are accessible to clients running iSCSI initiator software. Configuration examples can be found in
-    `section 8.7 <#1.8.7.iSCSI|outline>`_
-    .
+*   **iSCSI:** FreeNAS® uses istgt to export virtual disk drives that are accessible to clients running iSCSI initiator software. Configuration examples can
+    be found in iSCSI.
 
 
 
@@ -1876,10 +1755,9 @@ Start Applicable Service(s)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Once you have configured your share or service, you will need to start its associated service(s) in order to implement the configuration. By default, all
-services are off until you start them. The status of services is managed using Services →
-`Control Services <#1.8.1.Control Services|outline>`_
-. To start a service, click its red OFF button. After a second or so, it will change to a blue ON, indicating that the service has been enabled. Watch the
-console messages as the service starts to determine if there are any error messages.
+services are off until you start them. The status of services is managed using Services → Control Services. To start a service, click its red OFF button.
+After a second or so, it will change to a blue ON, indicating that the service has been enabled. Watch the console messages as the service starts to determine
+if there are any error messages.
 
 Test Configuration from Client
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1893,9 +1771,8 @@ accessed.
 Backup the Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Once you have tested your configuration, be sure to back it up. Go to System →
-`Settings <#1.4.6.1.General Tab|outline>`_
-and click the Save Config button. Your browser will provide an option to save a copy of the configuration database.
+Once you have tested your configuration, be sure to back it up. Go to System → Settings and click the Save Config button. Your browser will provide an
+option to save a copy of the configuration database.
 
 You should **backup your configuration whenever you make configuration changes and always before upgrading FreeNAS®**.
 
@@ -1905,13 +1782,11 @@ Account Configuration
 The Account Configuration section of the administrative GUI describes how to manually create and manage users and groups. This section contains the following
 entries:
 
-*   `Groups <#1.3.2.1.Groups|outline>`_
-    : used to manage UNIX-style groups on the FreeNAS® system.
+*   Groups: used to manage UNIX-style groups on the FreeNAS® system.
 
 
 
-*   `Users <#1.3.2.2.Users|outline>`_
-    : used to manage UNIX-style accounts on the FreeNAS® system.
+*   Users: used to manage UNIX-style accounts on the FreeNAS® system.
 
 
 
@@ -1923,11 +1798,7 @@ Groups
 The Groups interface allows you to manage UNIX-style groups on the FreeNAS® system.
 
 **NOTE:** if Active Directory or OpenLDAP is running on your network, you do not need to recreate the network's users or groups. Instead, import the existing
-account information into FreeNAS® using Services → Directory Services →
-`Active Directory <#1.8.2.Active Directory|outline>`_
-or Services → Directory Services →
-`LDAP <#1.8.8.LDAP|outline>`_
-.
+account information into FreeNAS® using Services → Directory Services → Active Directory_ or Services → Directory Services → LDAP.
 
 This section describes how to create a group and assign it user accounts. The next section will describe how to create user accounts.
 
@@ -2003,26 +1874,19 @@ to assign permissions which will be used by shares, you will need to do **one of
 
 
 
-#.  If your network uses Active Directory to manage user accounts and permissions, enable the
-    `Active Directory <#1.8.4.1.Active Directory|outline>`_
-    service.
+#.  If your network uses Active Directory to manage user accounts and permissions, enable the Active Directory_service.
 
 
 
-#.  If your network uses an OpenLDAP server to manage user accounts and permissions, enable the
-    `LDAP <#1.8.4.2.LDAP|outline>`_
-    service.
+#.  If your network uses an OpenLDAP server to manage user accounts and permissions, enable the LDAP service.
 
 
 
-User accounts can be given
-`permissions <#1.6.3.9.Setting Permissions|outline>`_
-to volumes or datasets. If you wish to use groups to manage permissions, you should create the user accounts first, then assign the accounts as members of the
-groups. This section demonstrates how to create a user account.
+User accounts can be given permissions to volumes or datasets. If you wish to use groups to manage permissions, you should create the user accounts first,
+then assign the accounts as members of the groups. This section demonstrates how to create a user account.
 
-**NOTE:**
-if Active Directory or OpenLDAP is running on your network, you do not need to recreate the network's users or groups. Instead, import the existing account
-information into FreeNAS® using Services → Active Directory or Services → LDAP.
+**NOTE:** if Active Directory or OpenLDAP is running on your network, you do not need to recreate the network's users or groups. Instead, import the existing
+account information into FreeNAS® using Services → Active Directory or Services → LDAP.
 
 Account → Users → View Users provides a listing of all of the system accounts that were installed with the FreeNAS® operating system, as shown in
 Figure 3.2d.
@@ -2413,9 +2277,8 @@ between two FreeNAS® systems, create the rsync task on the rsync client.
 FreeNAS® supports two modes of rsync operation:
 
 *   **rsync module mode:** exports a directory tree, and its configured settings, as a symbolic name over an unencrypted connection. This mode requires that
-    at least one module be defined on the rsync server. It can be defined in the FreeNAS® GUI under Services → Rsync →
-    `Rsync Modules <#1.8.12.1.Rsync Modules|outline>`_
-    . In other operating systems, the module is defined in
+    at least one module be defined on the rsync server. It can be defined in the FreeNAS® GUI under Services → Rsync → Rsync Modules. In other
+    operating systems, the module is defined in
     `rsyncd.conf(5) <http://www.samba.org/ftp/rsync/rsyncd.conf.html>`_
     .
 
@@ -2615,9 +2478,7 @@ On *PULL*, an rsync module is defined in Services → Rsync Modules → Add Rsyn
 
 
 
-Descriptions of the configurable options can be found in
-`Rsync Modules <#1.8.11.1.Rsync Modules|outline>`_
-.
+Descriptions of the configurable options can be found in Rsync Modules.
 
 To finish the configuration, start the rsync service on *PULL* in Services → Control Services. If the rsync is successful, the contents of
 */mnt/local/images/* will be mirrored to
@@ -2657,9 +2518,9 @@ configured before creating the rsync task:
 
 
 
-To create the public/private key pair for the rsync user account, open
-`Shell <#1.9.2.Shell|outline>`_on *PUSH*. The / filesystem must first be mounted as read-write. The following example generates an RSA type public/private
-key pair for the *root* user. When creating the key pair, do not enter the passphrase as the key is meant to be used for an automated task.::
+To create the public/private key pair for the rsync user account, open Shell_on *PUSH*. The / filesystem must first be mounted as read-write. The following
+example generates an RSA type public/private key pair for the *root* user. When creating the key pair, do not enter the passphrase as the key is meant to be
+used for an automated task.::
 
  mount -o rw /
 
@@ -2843,9 +2704,7 @@ Table 4.5a summarizes the configurable options when creating a S.M.A.R.T. test.
 +-------------------+---------------------------+---------------------------------------------------------------------------------------------------------------------+
 
 
-You can verify which tests will run and when by typing **smartd -q showtests** within
-`Shell <#1.9.2.Shell|outline>`_
-.
+You can verify which tests will run and when by typing **smartd -q showtests** within Shell.
 
 Settings
 ~~~~~~~~
@@ -2944,9 +2803,7 @@ wish to return a test system to the original configuration.
 **Save Config:** used to create a backup copy of the current configuration database in the format *hostname-version-architecture*.
 **Always save the configuration after making changes and verify that you have a saved configuration before performing an upgrade.** This
 `forum post <http://forums.freenas.org/showthread.php?10735-How-to-automate-FreeNAS-configuration-database-backup>`_
-contains a script to backup the configuration which could be customized and added as a
-`cron job <#1.4.1.Cron Jobs|outline>`_
-. This
+contains a script to backup the configuration which could be customized and added as a cron job. This
 `forum post <http://forums.freenas.org/showthread.php?12333-Backup-config-only-if-changed>`_
 contains an alternate script which only saves a copy of the configuration when it changes. And this
 `forum post <http://forums.freenas.org/threads/backup-config-file-every-night-automatically.8237>`_
@@ -3005,7 +2862,7 @@ Table 4.6b.
 |                                         |                                  |                                                                                                                                                                                                                                                                 |
 +-----------------------------------------+----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Enable autotune                         | checkbox                         | enables the                                                                                                                                                                                                                                                     |
-|                                         |                                  | `autotune <#1.4.7.2.1.Autotune|outline>`_                                                                                                                                                                                                                       |
+|                                         |                                  | autotune                                                                                                                                                                                                                      |
 |                                         |                                  | script which attempts to optimize the system depending upon the hardware which is installed                                                                                                                                                                     |
 |                                         |                                  |                                                                                                                                                                                                                                                                 |
 +-----------------------------------------+----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -3043,9 +2900,7 @@ as a cron job.
 
 **Save Debug:** used to generate a text file of diagnostic information. t will prompt for the location to save the ASCII text file.
 
-**Firmware Update:** used to
-`Upgrade FreeNAS® <#1.2.6.3.Using the GUI to Upgrade a 9.x System to a Later 9.x Version |outline>`_
-.
+**Firmware Update:** used to Upgrade FreeNAS®.
 
 Autotune
 """"""""
@@ -3058,13 +2913,10 @@ will always slow the system down as it caps the ARC.
 The “Enable autotune” checkbox in System → Settings → Advanced is unchecked by default; check it if you would like the autotuner to run at boot
 time. If you would like the script to run immediately, reboot the system.
 
-If autotuner finds any settings that need adjusting, the changed values will appear in System →
-`Sysctls <#1.4.8.Sysctls|outline>`_
-(for *sysctl.conf* values) and in System →
-`Tunables <#1.4.10.Tunables|outline>`_
-(for *loader.conf* values). If you do not like the changes, you can modify the values that are displayed in the GUI and your changes will override the values
-that were created by the autotune script. However, if you delete a sysctl or tunable that was created by autotune, it will be recreated at next boot. This is
-because autotune only creates values that do not already exist.
+If autotuner finds any settings that need adjusting, the changed values will appear in System → Sysctls (for *sysctl.conf* values) and in System →
+Tunables (for *loader.conf* values). If you do not like the changes, you can modify the values that are displayed in the GUI and your changes will override
+the values that were created by the autotune script. However, if you delete a sysctl or tunable that was created by autotune, it will be recreated at next
+boot. This is because autotune only creates values that do not already exist.
 
 If you are trying to increase the performance of your FreeNAS® system and suspect that the current hardware may be limiting performance, try enabling
 autotune.
@@ -3256,9 +3108,7 @@ As soon as you add or edit a sysctl, the running kernel will change that variabl
 persist across reboots and upgrades.
 
 Note that any sysctl that is read-only will require a reboot to enable the setting change. You can verify if a sysctl is read-only by attempting to change it
-from
-`Shell <#1.11.2.Shell|outline>`_
-. For example, to change the value of *net.inet.tcp.delay_ack* to *1* , use the command 
+from Shell. For example, to change the value of *net.inet.tcp.delay_ack* to *1* , use the command  
 **sysctl net.inet.tcp.delay_ack=1**. If the sysctl value is read-only, an error message will indicate that the setting is read-only. If you do not get an
 error, the setting is now applied. However, for the setting to be persistent across reboots, the sysctl must be added in System → Sysctls.
 
@@ -3309,10 +3159,8 @@ tunable.
 
 **DANGER!** adding a tunable is an advanced feature that could adversely effect the ability of the FreeNAS® system to successfully boot. It is
 **very important** that you do not have a typo when adding a tunable as this could halt the boot process. Fixing this problem requires physical access to the
-FreeNAS® system and knowledge of how to use the boot loader prompt as described in
-`Recovering  <#1.4.10.1.Recovering From Incorrect Tunables|outline>`_
-`From Incorrect Tunables <#1.4.9.1.Recovering From Incorrect Tunables|outline>`_
-. This means that you should always test the impact of any changes on a test system first.
+FreeNAS® system and knowledge of how to use the boot loader prompt as described in Recovering From Incorrect Tunables. This means that you should always test
+the impact of any changes on a test system first.
 
 To add a tunable, go to System → Tunables → Add Tunable, as seen in Figure 4.9a.
 
@@ -3427,38 +3275,31 @@ Network Configuration
 
 The Network section of the administrative GUI contains the following components for viewing and configuring the FreeNAS® system's network settings:
 
-*   `Global Configuration <#1.5.1.Global Configuration|outline>`_
-    : used to to set non-interface specific network settings.
+*   Global Configuration: used to to set non-interface specific network settings.
 
 
 
-*   `Interfaces <#1.5.2.Interfaces|outline>`_
-    : used to configure a specified interface's network settings.
+*   Interfaces: used to configure a specified interface's network settings.
 
 
 
-*   `IPMI <#1.5.3.IPMI|outline>`_
-    : provides side-band management should the appliance become unavailable through the graphical administrative interface.
+*   IPMI: configures hardware side-band management should the appliance become unavailable through the graphical administrative interface.
 
 
 
-*   `Link Aggregations <#1.5.3.Link Aggregations|outline>`_
-    : used to configure link aggregation and link failover.
+*   Link Aggregations: used to configure link aggregation and link failover.
 
 
 
-*   `Network Summary <#1.5.4.Network Summary|outline>`_
-    : provides an overview of the current network settings.
+*   Network Summary: provides an overview of the current network settings.
 
 
 
-*   `Static Routes <#1.5.5.Static Routes|outline>`_
-    : used to add static routes.
+*   Static Routes: used to add static routes.
 
 
 
-*   `VLANs <#1.5.6.VLANs|outline>`_
-    : used to configure IEEE 802.1q tagging.
+*   VLANs: used to configure IEEE 802.1q tagging.
 
 
 
@@ -3472,9 +3313,7 @@ Network → Global Configuration, shown in Figure 5.1a, allows you to set non-in
 Table 5.1a summarizes the settings that can be configured using the Global Configuration tab. The hostname and domain will be pre-filled for you, as seen in
 Figure 5.1a, but can be changed to meet the local network's requirements.
 
-If you will be using
-`Active Directory <#1.8.4.1.Active Directory|outline>`_
-, set the IP address of the DNS server used in the realm.
+If you will be using Active Directory, set the IP address of the DNS server used in the realm.
 
 If your network does not have a DNS server or NFS, SSH, or FTP users are receiving “reverse DNS” or timeout errors, add an entry for the IP address of
 the FreeNAS® system in the “Host name database” field.
@@ -3534,9 +3373,8 @@ the FreeNAS® system in the “Host name database” field.
 **NOTE:** In many cases, a FreeNAS® configuration will deliberately exclude default gateway information as a way to make it more difficult for a remote
 attacker to communicate with the server. While this is a reasonable precaution, such a configuration does **not** restrict inbound traffic from sources within
 the local network. However, omitting a default gateway will prevent the FreeNAS® system from communicating with DNS servers, time servers, and mail servers
-that are located outside of the local network. In this case, it is recommended that
-`Static Routes <#1.5.5.Static Routes|outline>`_
-be added in order to reach external DNS, NTP, and mail servers which are configured with static IP addresses.
+that are located outside of the local network. In this case, it is recommended that Static Routes be added in order to reach external DNS, NTP, and mail
+servers which are configured with static IP addresses.
 
 Interfaces
 ~~~~~~~~~~
@@ -3619,15 +3457,11 @@ includes a Baseboard Management Controller (BMC) and the IPMI kernel module is l
 IPMI provides side-band management should the system become unavailable through the graphical administrative interface. This allows for a few vital functions,
 such as checking the log, accessing the BIOS setup, and powering on the system without requiring physical access to the system. IPMI can also be used to allow another person remote access to the system in order to assist with a configuration or troubleshooting issue. Before configuring IPMI, ensure that the management interface is physically connected to the network. Depending upon the hardware, the IPMI device may share the primary Ethernet interface or it may be a dedicated IPMI interface.
 
-Before configuring IPMI, add a
-`tunable <#1.4.9.Tunables|outline>`_
-with a "Variable" of *ipmi_load* and a "Value" of
+Before configuring IPMI, add a Tunable_ with a "Variable" of *ipmi_load* and a "Value" of
 *YES*. This will configure the system to load the driver at bootup. Then, to load the
-*ipmi* kernel module now, without rebooting, type this from
-`Shell <#1.12.2.Shell|outline>`_
-:
+*ipmi* kernel module now, without rebooting, type this from Shell::
 
-**kldload ipmi**
+ kldload ipmi
 
 Once the module is loaded, IPMI should be configured from Network → IPMI. Figure 5.3a shows the configuration screen and Table 5.3a summarizes the options
 when configuring IPMI.
@@ -3691,9 +3525,7 @@ The lagg driver currently supports the following aggregation protocols:
 **Failover:** the default protocol. Sends traffic only through the active port. If the master port becomes unavailable, the next active port is used. The
 first interface added is the master port; any interfaces added after that are used as failover devices. By default, received traffic is only accepted when
 received through the active port. This constraint can be relaxed, which is useful for certain bridged network setups, by setting
-*net.link.lagg.failover_rx_all* to a non-zero value in System →
-`Sysctls <#1.4.8.Sysctls|outline>`_
-→ Add Sysctl.
+*net.link.lagg.failover_rx_all* to a non-zero value in System → Sysctls → Add Sysctl.
 
 **FEC:** supports Cisco EtherChannel on older Cisco switches. This is a static setup and does not negotiate aggregation with the peer or exchange frames to
 monitor the link.
@@ -3733,9 +3565,8 @@ data over all available links. When configuring MPIO, make sure that the IP addr
 non-overlapping netmasks or configure static routes to do point-to-point communication. Otherwise, all packets will pass through one interface.
 
 LACP and other forms of link aggregation generally do not work well with virtualization solutions. In a virtualized environment, consider the use of iSCSI
-MPIO through the creation of an
-`iSCSI Portal <#1.8.7.4.Portals|outline>`_
-. This allows an iSCSI initiator to recognize multiple links to a target, utilizing them for increased bandwidth or redundancy. This
+MPIO through the creation of an iSCSI Portal. This allows an iSCSI initiator to recognize multiple links to a target, utilizing them for increased bandwidth
+or redundancy. This
 `how-to <http://fojta.wordpress.com/2010/04/13/iscsi-and-esxi-multipathing-and-jumbo-frames/>`_
 contains instructions for configuring MPIO on ESXi.
 
@@ -3859,9 +3690,7 @@ Typically, changes are made at the lagg level (Figure 5.4c) as each interface me
 (Figure 5.4d), you will have to repeat the configuration for each interface within the lagg. However, some lagg options can only be set by editing the
 interface. For instance, the MTU of a lagg is inherited from the interface. To set an MTU on a lagg, set all the interfaces to the same MTU.
 
-To see if the link aggregation is load balancing properly, run the following command from
-`Shell <#1.9.2.Shell|outline>`_
-::
+To see if the link aggregation is load balancing properly, run the following command from Shell::
 
  systat -ifstat
 
@@ -3949,8 +3778,8 @@ Table 5.7a summarizes the configurable fields.
 |                   |                |                                                                                                   |
 +-------------------+----------------+---------------------------------------------------------------------------------------------------+
 | Parent Interface  | drop-down menu | usually an Ethernet card connected to a properly configured switch port; if using a newly created |
-|                   |                | `lagg device <#1.5.3.Link Aggregations|outline>`_                                                 |
-|                   |                | , it will not appear in the drop-down until the FreeNAS® system is rebooted                       |
+|                   |                | Link Aggregation,_                                                 |
+|                   |                | it will not appear in the drop-down until the FreeNAS® system is rebooted                       |
 |                   |                |                                                                                                   |
 +-------------------+----------------+---------------------------------------------------------------------------------------------------+
 | VLAN Tag          | integer        | should match a numeric tag set up in the switched network                                         |
@@ -3963,33 +3792,27 @@ Table 5.7a summarizes the configurable fields.
 
 The parent interface of a vlan has to be up, but it can have an IP address or it can be unconfigured, depending upon the requirements of the VLAN
 configuration. This makes it difficult for the GUI to do the right thing without trampling the configuration. To remedy this, after adding the VLAN, go to
-Network →
-`Interfaces  <#1.5.2.Interfaces|outline>`_
-→ Add Interface. Select the parent interface from the NIC drop-down menu and in the Options field, type *up*. This will bring up the parent interface. If
-an IP address is required, it can be configured using the rest of the options in the Add Interface screen.
+Network → Interfaces → Add Interface. Select the parent interface from the NIC drop-down menu and in the Options field, type *up*. This will bring up
+the parent interface. If an IP address is required, it can be configured using the rest of the options in the Add Interface screen.
 
 Storage Configuration
 ---------------------
 
 The Storage section of the graphical interface allows you to configure the following:
 
-*   `Periodic Snapshot Tasks <#1.6.1.Periodic Snapshot Tasks|outline>`_
-    : used to schedule the automatic creation of ZFS snapshots.
+*   Periodic Snapshot Tasks: used to schedule the automatic creation of ZFS snapshots.
 
 
 
-*   `Replication Tasks <#1.6.2.Replication Tasks|outline>`_
-    : used to schedule the replication of snapshots over an encrypted connection.
+*   Replication Tasks: used to schedule the replication of snapshots over an encrypted connection.
 
 
 
-*   `Volumes <#1.6.3.Volumes|outline>`_
-    : used to create and manage storage volumes.
+*   Volumes: used to create and manage storage volumes.
 
 
 
-*   `ZFS Scrubs <#1.6.4.ZFS Scrubs|outline>`_
-    : used to schedule ZFS scrubs as part of ongoing disk maintenance.
+*   ZFS Scrubs: used to schedule ZFS scrubs as part of ongoing disk maintenance.
 
 
 
@@ -4004,13 +3827,10 @@ storage, but as you make changes to files, the snapshot size changes to reflect 
 
 Snapshots provide a clever way of keeping a history of files, should you need to recover an older copy or even a deleted file. For this reason, many
 administrators take snapshots often (e.g. every 15 minutes), store them for a period of time (e.g. for a month), and store them on another system (e.g. using
-`Replication Tasks <#1.6.2.Replication Tasks|outline>`_
-). Such a strategy allows the administrator to roll the system back to a specific time or, if there is a catastrophic loss, an off-site snapshot can restore
-the system up to the last snapshot interval.
+Replication Tasks). Such a strategy allows the administrator to roll the system back to a specific time or, if there is a catastrophic loss, an off-site
+snapshot can restore the system up to the last snapshot interval.
 
-Before you can create a snapshot, you need to have an existing ZFS volume. How to create a volume is described in
-`ZFS Volume Manager <#1.6.3.4.ZFS Volume Manager|outline>`_
-.
+Before you can create a snapshot, you need to have an existing ZFS volume. How to create a volume is described in ZFS Volume Manager.
 
 Creating a Periodic Snapshot Task
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -4083,9 +3903,7 @@ If you click the ZFS Snapshots tab (above the Add Periodic Snapshot button), you
 6.1c.
 
 **NOTE:** if snapshots do not appear, check that the current time does not conflict with the begin, end, and interval settings. If the snapshot was attempted
-but failed, an entry will be added to */var/log/messages*. This log file can be viewed in
-`Shell <#1.9.2.Shell|outline>`_
-.
+but failed, an entry will be added to */var/log/messages*. This log file can be viewed in Shell.
 
 **Figure 6.1c: Viewing Available Snapshots**
 
@@ -4121,10 +3939,8 @@ snapshot when doing an incremental backup. If you do need to restore the data wi
 
 This approach will never destroy any on-disk data and has no impact on replication.
 
-Periodic snapshots can be configured to appear as
-`shadow copies <#1.7.3.4.Configuring Shadow Copies|outline>`_
-in newer versions of Windows Explorer. Users can access the files in the shadow copy using Explorer without requiring any interaction with the FreeNAS®
-graphical administrative interface.
+Periodic snapshots can be configured to appear as Shadow Copies in newer versions of Windows Explorer. Users can access the files in the shadow copy using
+Explorer without requiring any interaction with the FreeNAS® graphical administrative interface.
 
 The ZFS Snapshots screen allows you to create filters to view snapshots by selected criteria. To create a filter, click the Define filter icon (near the text
 “No filter applied”). When creating a filter:
@@ -4352,9 +4168,7 @@ Troubleshooting Replication
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If you have followed all of the steps above and have *PUSH* snapshots that are not replicating to *PULL*, check to see if SSH is working properly. On *PUSH*,
-open
-`Shell <#1.9.2.Shell|outline>`_
-and try to **ssh** into *PULL*. Replace
+open Shell and try to **ssh** into *PULL*. Replace
 *hostname_or_ip* with the value for
 *PULL*::
 
@@ -4451,17 +4265,13 @@ existing, unencrypted ZFS pool. Once the volume is selected, click the “OK” 
 
 FreeNAS® will not import a dirty volume. If an existing UFS RAID does not show in the drop-down menu, you will need to **fsck** the volume.
 
-If an existing ZFS pool does not show in the drop-down menu, run **zpool import** from
-`Shell <#1.9.2.Shell|outline>`_
-to import the pool.
+If an existing ZFS pool does not show in the drop-down menu, run **zpool import** from Shell_ to import the pool.
 
 If you plan to physically install ZFS formatted disks from another system, be sure to export the drives on that system to prevent an “in use by another
 machine” error during the import.
 
 If you suspect that your hardware is not being detected, run **camcontrol devlist** from Shell. If the disk does not appear in the output, check to see if the
-controller driver is supported or if it needs to be loaded by creating a
-`tunable <#1.4.9.Tunables|outline>`_
-.
+controller driver is supported or if it needs to be loaded by creating a Tunable.
 
 Auto Importing a GELI-Encrypted ZFS Pool
 """"""""""""""""""""""""""""""""""""""""
@@ -4479,8 +4289,7 @@ decrypt the disks.
 
 **NOTE:** the encryption key is required to decrypt the pool. If the pool can not be decrypted, it can not be re-imported after a failed upgrade or lost
 configuration. This means that it is **very important** to save a copy of the key and to remember the passphrase that was configured for the key. The
-`View Volumes <#1.6.3.7.1.Key Management for Encrypted Volumes|outline>`_
-screen is used to manage the keys for encrypted volumes.
+View Volumes screen is used to manage the keys for encrypted volumes.
 
 Once the pool is decrypted, it should appear in the drop-down menu of Figure 6.3b. Click the OK button to finish the volume import.
 
@@ -4573,12 +4382,8 @@ Table 6.3a summarizes the available options.
 
 The Add Volume button warns that **creating a volume destroys all existing data on selected disk(s).** In other words, creating storage using UFS Volume
 Manager is a destructive action that reformats the selected disks. If your intent is to not overwrite the data on an existing volume, see if the volume format
-is supported by the
-`auto-import <#1.6.3.1.Auto Importing Volumes|outline>`_
-or
-`import <#1.6.3.2.Importing Volumes|outline>`_
-actions. If so, perform the supported action instead. If the current storage format is not supported, you will need to backup the data to an external media,
-format the disks, then restore the data to the new volume.
+is supported by the auto-import or import actions. If so, perform the supported action instead. If the current storage format is not supported, you will need
+to backup the data to an external media, format the disks, then restore the data to the new volume.
 
 ZFS Volume Manager
 ^^^^^^^^^^^^^^^^^^
@@ -4586,9 +4391,8 @@ ZFS Volume Manager
 If you have unformatted disks or wish to overwrite the filesystem (and data) on your disks, use the ZFS Volume Manager to format the desired disks into a ZFS
 pool.
 
-If you are new to RAID concepts or would like an overview of the differences between hardware RAID and ZFS RAIDZ*, skim through the section on
-`Hardware Recommendations <#1.1.4.Hardware Recommendations|outline>`_
-before using ZFS Volume Manager.
+If you are new to RAID concepts or would like an overview of the differences between hardware RAID and ZFS RAIDZ*, skim through the section on Hardware
+Recommendations before using ZFS Volume Manager.
 
 If you click on Storage → Volumes → ZFS Volume Manager, you will see a screen similar to the example shown in Figure 6.3f.
 
@@ -4618,12 +4422,12 @@ Table 6.3b: Options When Creating a ZFS Volume
 |                  |                |                                                                                        |
 +------------------+----------------+----------------------------------------------------------------------------------------+
 | Volume to extend | drop-down menu | requires an existing ZFS pool to extend; see                                           |
-|                  |                | `Extending a ZFS Volume <#1.6.3.5.Extending a ZFS Volume|outline>`_                    |
+|                  |                | Extending a ZFS Volume                                                                 |
 |                  |                | for instructions                                                                       |
 |                  |                |                                                                                        |
 +------------------+----------------+----------------------------------------------------------------------------------------+
 | Encryption       | checkbox       | read the section on                                                                    |
-|                  |                | `Encryption <#1.6.3.4.1.Encryption|outline>`_                                          |
+|                  |                | Encryption                                  _                                          |
 |                  |                | before choosing to use encryption                                                      |
 |                  |                |                                                                                        |
 +------------------+----------------+----------------------------------------------------------------------------------------+
@@ -4646,21 +4450,16 @@ drag the slider to the desired volume layout. The drop-down menu showing the opt
 the GUI will turn red if the selected configuration is not recommended.
 
 **NOTE:** for performance and capacity reasons, this screen will not allow you to create a volume from disks of differing sizes. While it is not recommended,
-it is possible to create a volume in this situation by using the “Manual setup” button and following the instructions in
-`Manual Volume Creation <#1.6.3.4.2.Manual Volume Creation|outline>`_
-.
+it is possible to create a volume in this situation by using the “Manual setup” button and following the instructions in Manual Volume Creation.
 
 ZFS Volume Manager will allow you to save save a non-optimal configuration. It will still work, but will perform less efficiently than an optimal
 configuration. However, the GUI will not allow you to select a configuration if the number of disks selected is not enough to create that configuration.
 Click the tool tip icon to access a link to this documentation.
 
 The Add Volume button warns that **creating a volume will destroys any existing data on the selected disk(s)**. In other words, creating a new volume
-reformats the selected disks. If your intent is to not overwrite the data on an existing volume, see if the volume format is supported by the
-`auto-import <#1.6.3.1.Auto Importing Volumes|outline>`_
-or
-`import <#1.6.3.2.Importing Volumes|outline>`_
-actions. If so, perform the supported action instead. If the current storage format is not supported, you will need to backup the data to an external media,
-format the disks, then restore the data to the new volume.
+reformats the selected disks. If your intent is to not overwrite the data on an existing volume, see if the volume format is supported by the auto-import or
+import actions. If so, perform the supported action instead. If the current storage format is not supported, you will need to backup the data to an external
+media, format the disks, then restore the data to the new volume.
 
 The ZFS Volume Manager will automatically select the optimal layout for the new pool, depending upon the number of disks selected. The following formats are
 supported:
@@ -4694,11 +4493,8 @@ supported:
 
 
 If you have more than five disks and are using ZFS, consider the number of disks to use for best performance and scalability. An overview of the various RAID
-levels and recommended disk group sizes can be found in the
-`RAID Overview <#1.1.4.6.RAID Overview|outline>`_
-section. More information about log and cache devices can be found in the
-`ZFS Overview <#1.1.4.7.ZFS Overview|outline>`_
-section.
+levels and recommended disk group sizes can be found in the RAID Overview section. More information about log and cache devices can be found in the ZFS
+Overview_section.
 
 Depending upon the size and number of disks, the type of controller, and whether or not encryption is selected, creating the volume may take some time. Once
 the volume is created, the screen will refresh and the new volume will be listed under Storage → Volumes.
@@ -4770,9 +4566,8 @@ gives an in-depth explanation of how the various key types are used by GELI. To 
 
 
 
-*   Hybrid pools are not supported. In other words, newly created vdevs must match the existing encryption scheme. When
-    `extending a volume <#1.6.3.5.Extending a ZFS Volume|outline>`_
-    , Volume Manager will automatically encrypt the new vdev being added to the existing encrypted pool.
+*   Hybrid pools are not supported. In other words, newly created vdevs must match the existing encryption scheme. When extending a volume, Volume Manager
+    will automatically encrypt the new vdev being added to the existing encrypted pool.
 
 
 
@@ -4816,9 +4611,7 @@ to create a volume containing disks of different sizes or to put more than the r
 
 **NOTE:** when using disks of differing sizes, the volume is limited by the size of the smallest disk. When using more disks than are recommended for a vdev,
 you increase resilvering time and the risk that more than the allowable number of disks will fail before a resilver completes. For these reasons, it is
-recommended to instead let the ZFS Volume Manager create an optimal pool for you, as described in
-`ZFS Volume Manager <#1.6.3.4.ZFS Volume Manager|outline>`_
-, using same-size disks.
+recommended to instead let the ZFS Volume Manager create an optimal pool for you, as described in ZFS Volume Manager, using same-size disks.
 
 Figure 6.3g shows the "Manual Setup" screen and Table 6.3c summarizes the available options.
 
@@ -4847,7 +4640,7 @@ Figure 6.3g shows the "Manual Setup" screen and Table 6.3c summarizes the availa
 |               |                  |                                                                                                |
 +---------------+------------------+------------------------------------------------------------------------------------------------+
 | Encryption    | checkbox         | read the section on                                                                            |
-|               |                  | `Encryption <#1.6.3.4.1.1.Creating an Encrypted Volume|outline>`_                              |
+|               |                  | Encryption                                                                                     |
 |               |                  | before choosing to use encryption                                                              |
 |               |                  |                                                                                                |
 +---------------+------------------+------------------------------------------------------------------------------------------------+
@@ -4861,7 +4654,7 @@ Figure 6.3g shows the "Manual Setup" screen and Table 6.3c summarizes the availa
 |               |                  | , and                                                                                          |
 |               |                  | *On*                                                                                           |
 |               |                  | ; carefully consider the section on                                                            |
-|               |                  | `Deduplication <#1.6.3.6.1.Deduplication|outline>`_                                            |
+|               |                  | Deduplication                                                                                  |
 |               |                  | before changing this setting                                                                   |
 |               |                  |                                                                                                |
 +---------------+------------------+------------------------------------------------------------------------------------------------+
@@ -4882,9 +4675,7 @@ existing ZFS volume. This drop-down empty will be empty if an existing ZFS volum
 |10000000000002F5000001C1A3854FFC_png|
 
 **NOTE:** if the existing volume is encrypted, a warning message will remind you that the operation of extending a volume will reset the passphrase and
-recovery key. After extending the volume, you should immediately
-`recreate both <#1.6.3.4.2.Creating an Encrypted Volume|outline>`_
-.
+recovery key. After extending the volume, you should immediately recreate both using the instructions in Creating an Encrypted Volume.
 
 Once an existing volume has been selected from the drop-down menu, drag and drop the desired disk(s) and select the desired volume layout. For example you
 can:
@@ -4948,9 +4739,7 @@ If you get confused when creating a dataset on a volume, click all existing data
 
 Table 6.3d summarizes the options available when creating a ZFS dataset. Some settings are only available in Advanced Mode. To see these settings, either
 click the Advanced Mode button or configure the system to always display these settings by checking the box “Show advanced fields by default” in System
-→ Settings → Advanced. These attributes can also be changed after dataset creation in Storage → Volumes →
-`View Volumes <#1.6.3.9.Viewing Volumes|outline>`_
-.
+→ Settings → Advanced. These attributes can also be changed after dataset creation in Storage → Volumes → View Volumes.
 
 **Table 6.3d: ZFS Dataset Options**
 
@@ -4962,8 +4751,8 @@ click the Advanced Mode button or configure the system to always display these s
 | Dataset Name             | string              | mandatory                                                                                                                                                                 |
 |                          |                     |                                                                                                                                                                           |
 +--------------------------+---------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Compression Level        | drop-down menu      | see                                                                                                                                                                       |
-|                          |                     | `Compression <#1.6.3.6.2.Compression|outline>`_                                                                                                                           |
+| Compression Level        | drop-down menu      | see the section on                                                                                                                                                        |
+|                          |                     | Compression_                                                                                                                                                              |
 |                          |                     | for a comparison of the available algorithms                                                                                                                              |
 |                          |                     |                                                                                                                                                                           |
 +--------------------------+---------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -5006,7 +4795,7 @@ click the Advanced Mode button or configure the system to always display these s
 |                          |                     |                                                                                                                                                                           |
 +--------------------------+---------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | ZFS Deduplication        | drop-down menu      | read the section on                                                                                                                                                       |
-|                          |                     | `deduplication <#1.6.3.6.1.Deduplication|outline>`_                                                                                                                       |
+|                          |                     | Deduplication                                                                                                                                                             |
 |                          |                     | before making a change to this                                                                                                                                            |
 |                          |                     | setting                                                                                                                                                                   |
 |                          |                     |                                                                                                                                                                           |
@@ -5022,9 +4811,7 @@ Deduplication
 """""""""""""
 
 The *ZFS Deduplication* option warns that enabling dedup may have drastic performance implications and that compression should be used instead. Before
-checking the deduplication box, read the section on deduplication in the
-`ZFS Overview <#1.1.4.7.ZFS Overview|outline>`_
-first. This
+checking the deduplication box, read the section on deduplication in the ZFS Overview first. This
 `article <http://constantin.glez.de/blog/2011/07/zfs-dedupe-or-not-dedupe>`_
 provides a good description of the value v.s. cost considerations for deduplication.
 
@@ -5036,12 +4823,10 @@ shared among files. If deduplication is changed to *Verify*, ZFS will do a byte-
 the block contents are identical. Since hash collisions are extremely rare, verify is usually not worth the performance hit.
 
 **NOTE:** once deduplication is enabled, the only way to disable it is to use the
-**zfs set dedup=off dataset_name** command from
-`Shell <#1.9.2.Shell|outline>`_
-. However, any data that is already stored as deduplicated will not be un-deduplicated as only newly stored data after the property change will not be
-deduplicated. The only way to remove existing deduplicated data is to copy all of the data off of the dataset, set the property to off, then copy the data
-back in again. Alternately, create a new dataset with the *ZFS Deduplication* left as disabled, copy the data to the new dataset, and destroy the original
-dataset.
+**zfs set dedup=off dataset_name** command from Shell. However, any data that is already stored as deduplicated will not be un-deduplicated as only newly
+stored data after the property change will not be deduplicated. The only way to remove existing deduplicated data is to copy all of the data off of the
+dataset, set the property to off, then copy the data back in again. Alternately, create a new dataset with the *ZFS Deduplication* left as disabled, copy the
+data to the new dataset, and destroy the original dataset.
 
 Compression
 """""""""""
@@ -5073,9 +4858,7 @@ If you leave the default of *Inherit* or select
 Creating a zvol
 ^^^^^^^^^^^^^^^
 
-A zvol is a feature of ZFS that creates a block device over ZFS. This allows you to use a zvol as an
-`iSCSI device extent <#1.8.7.2.Extents|outline>`_
-.
+A zvol is a feature of ZFS that creates a block device over ZFS. This allows you to use a zvol as an iSCSI device extent.
 
 To create a zvol, select an existing ZFS volume or dataset → Create zvol which will open the screen shown in Figure 6.3j.
 
@@ -5134,10 +4917,8 @@ Clicking a disk's entry will also display its Wipe button which can be used to b
 option before discarding a disk.
 
 **NOTE:** should a disk's serial number not be displayed in this screen, use the
-**smartctl** command within
-`Shell <#1.9.2.Shell|outline>`_
-. For example, to determine the serial number of disk ada0, type **smartctl -a /dev/ada0 | grep Serial**
-.
+**smartctl** command within Shell. For example, to determine the serial number of disk ada0, type
+**smartctl -a /dev/ada0 | grep Serial**.
 
 Viewing Volumes
 ^^^^^^^^^^^^^^^
@@ -5145,21 +4926,8 @@ Viewing Volumes
 If you click Storage → Volumes → View Volumes, you can view and further configure existing volumes, ZFS datasets, and zvols. The example shown in
 Figure 6.3l demonstrates one ZFS volume with two datasets and one zvol.
 
-Buttons are provided to provide quick access to
-`ZFS Volume Manager <#1.6.3.4.ZFS Volume Manager|outline>`_
-,
-`UFS Volume Manager <#1.6.3.3.UFS Volume Manager|outline>`_
-,
-`Import  <#1.6.3.2.Importing Volumes|outline>`_
-`Volume <#1.6.3.2.Importing Volumes|outline>`_
-,
-`Auto Import Volume <#1.6.3.1.Auto Importing Volumes|outline>`_
-, and
-`View Disks <#1.6.3.9.Viewing Disks|outline>`_
-. If the system has multipath-capable hardware, an extra
-button will be added to
-`View Multipaths <#1.6.3.11.Viewing Multipaths|outline>`_
-.
+Buttons are provided to provide quick access to ZFS Volume Manager, UFS Volume Manager, Import Volume, Auto Import Volume, and View Disks. If the system has
+multipath-capable hardware, an extra button will be added to View Multipaths.
 
 **Figure 6.3l: Viewing Volumes**
 
@@ -5180,11 +4948,9 @@ If you click the entry for a ZFS volume, eight icons will appear at the bottom o
 
 
 
-#.  **Scrub Volume:** ZFS scrubs and how to schedule them are described in more detail in
-    `ZFS  <#1.6.4.ZFS Scrubs|outline>`_
-    `Scrubs <#1.6.4.ZFS Scrubs|outline>`_
-    . This button allows you to manually initiate a scrub. A scrub is I/O intensive and can negatively impact performance, meaning that you should not
-    initiate one while the system is busy. A cancel button is provided should you need to cancel a scrub.
+#.  **Scrub Volume:** ZFS scrubs and how to schedule them are described in more detail in ZFS Scrubs. This button allows you to manually initiate a scrub. A
+    scrub is I/O intensive and can negatively impact performance, meaning that you should not initiate one while the system is busy. A cancel button is
+    provided should you need to cancel a scrub.
 
 
 
@@ -5214,19 +4980,13 @@ If you click the entry for a ZFS volume, eight icons will appear at the bottom o
 
 
 #.  **Create Snapshot:** allows you to configure the snapshot's name and whether or not it is recursive before manually creating a one-time snapshot. If you
-    wish to schedule the regular creation of snapshots, instead create a
-    `periodic snapshot task <#1.6.1.Periodic Snapshot Tasks|outline>`_
-    .
+    wish to schedule the regular creation of snapshots, instead create a periodic snapshot task.
 
 
 
 #.  **Volume Status:** as seen in the example in Figure 6.3n, this screen shows the device name and status of each disk in the ZFS pool as well as any read,
-    write, or checksum errors. It also indicates the status of the latest
-    `ZFS scrub <#1.6.4.ZFS Scrubs|outline>`_
-    . If you click the entry for a device, buttons will appear to edit the device's options (shown in Figure 6.3o), offline the device, or replace the device
-    (as described in
-    `Replacing a Failed Drive <#1.6.3.12.Replacing a Failed Drive or SSD|outline>`_
-    ).
+    write, or checksum errors. It also indicates the status of the latest ZFS scrub. If you click the entry for a device, buttons will appear to edit the
+    device's options (shown in Figure 6.3o), offline the device, or replace the device (as described in Replacing a Failed Drive).
 
 
 
@@ -5273,7 +5033,7 @@ configurable options.
 |                                                        |                |                                                                                                                      |
 +--------------------------------------------------------+----------------+----------------------------------------------------------------------------------------------------------------------+
 | Enable                                                 | checkbox       | enabled by default if the disk supports S.M.A.R.T.; unchecking this box will disable any configured                  |
-| `S.M.A.R.T <http://en.wikipedia.org/wiki/S.M.A.R.T.>`_ |                | `S.M.A.R.T. Tests <#1.4.6.S.M.A.R.T. Tests|outline>`_                                                                |
+| `S.M.A.R.T <http://en.wikipedia.org/wiki/S.M.A.R.T.>`_ |                | S.M.A.R.T. Tests                                    _                                                                |
 |                                                        |                | for the disk                                                                                                         |
 |                                                        |                |                                                                                                                      |
 +--------------------------------------------------------+----------------+----------------------------------------------------------------------------------------------------------------------+
@@ -5294,9 +5054,7 @@ Key Management for Encrypted Volumes
 """"""""""""""""""""""""""""""""""""
 
 If you check the “Enable full disk encryption” box during the creation of a ZFS volume, five encryption icons will be added to the icons that are
-typically seen when
-`viewing a volume <#1.6.3.7.Viewing Volumes|outline>`_
-. An example is seen in Figure 6.3p.
+typically seen when Viewing Volumes. An example is seen in Figure 6.3p.
 
 **Figure 6.3p: Encryption Icons Associated with an Encrypted ZFS Volume**
 
@@ -5337,8 +5095,8 @@ Setting permissions is an important aspect of configuring volumes. The graphical
 volume or dataset in order to make it available as a share. Once a share is available, the client operating system should be used to fine-tune the
 permissions of the files and directories that are created by the client.
 
-`Sharing <#1.7.Sharing Configuration|outline>`_
-contains configuration examples for several types of permission scenarios. This section provides an overview of the screen that is used to set permissions.
+Sharing Configuration contains configuration examples for several types of permission scenarios. This section provides an overview of the screen that is used
+to set permissions.
 
 Once a volume or dataset is created, it will be listed by its mount point name in Storage → Volumes → View Volumes. If you click the Change
 Permissions icon for a specific volume/dataset, you will see the screen shown in Figure 6.3q. Table 6.3g summarizes the options in this screen.
@@ -5442,9 +5200,8 @@ proceeding.
 
 #.  Once the disk is showing as OFFLINE, click the disk again and then click its “Replace” button. Select the replacement disk from the drop-down menu
     and click the “Replace Disk” button. If the disk is a member of an encrypted ZFS pool, you will be prompted to input the passphrase for the pool.
-    Once you click the “Replace Disk” button, the ZFS pool will start to resilver. You can use the **zpool status** command in
-    `Shell <#1.9.2.Shell|outline>`_
-    to monitor the status of the resilvering.
+    Once you click the “Replace Disk” button, the ZFS pool will start to resilver. You can use the **zpool status** command in Shell to monitor the
+    status of the resilvering.
 
 
 
@@ -5453,7 +5210,7 @@ proceeding.
 
 
 
-In the example shown in Figure 6.3s, a failed disk is being replaced by disk *ada2 * in the volume named
+In the example shown in Figure 6.3s, a failed disk is being replaced by disk *ada2* in the volume named
 *volume1*.
 
 **Figure 6.3s: Replacing a Failed Disk**
@@ -5466,11 +5223,9 @@ Replacing a Failed Drive in an Encrypted Pool
 
 If the ZFS pool is encrypted, additional steps are needed when replacing a failed drive.
 
-First, make sure that a
-`passphrase has been set <#1.6.3.4.2.Creating an Encrypted Volume|outline>`_
-
-**before** attempting to replace the failed drive. Then, follow the steps 1 and 2 as described above. During step 3, you will be prompted to input the
-passphrase for the pool. Wait until the resilvering is complete.
+First, make sure that a passphrase has been set using the instructions in Creating an Encrypted Volume_ **before** attempting to replace the failed drive.
+Then, follow the steps 1 and 2 as described above. During step 3, you will be prompted to input the passphrase for the pool. Wait until the resilvering is
+complete.
 
 Next, restore the encryption keys to the pool.
 **If the following additional steps are not performed before the next reboot, you may lose access to the pool permanently.**
@@ -5501,9 +5256,7 @@ Removing a Log or Cache Device
 If you have added any log or cache devices, these devices will also appear in Storage → Volumes → View Volumes → Volume Status. If you click the
 device, you can either use its "Replace" button to replace the device as described above, or click its "Remove" button to remove the device.
 
-Before performing either of these operations, verify the version of ZFS running on the system by running **zpool upgrade -v|more** from
-`Shell <#1.12.2.Shell|outline>`_
-.
+Before performing either of these operations, verify the version of ZFS running on the system by running **zpool upgrade -v|more** from Shell.
 
 If the pool is running ZFSv15, and a non-mirrored log device fails, is replaced, or removed, the pool is unrecoverable and the pool must be recreated and the
 data restored from a backup. For other ZFS versions, removing or replacing the log device will lose any data in the device which had not yet been written.
@@ -5514,9 +5267,8 @@ Removing or replacing a cache device will not result in any data loss, but may h
 Replacing Drives to Grow a ZFS Pool
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The recommended method for expanding the size of a ZFS pool is to pre-plan the number of disks in a vdev and to stripe additional vdevs using the
-`ZFS Volume Manager <#1.6.3.5.Extending a ZFS Volume|outline>`_
-as additional capacity is needed.
+The recommended method for expanding the size of a ZFS pool is to pre-plan the number of disks in a vdev and to stripe additional vdevs using ZFS Volume
+Manager as additional capacity is needed.
 
 However, this is not an option if you do not have open drive ports or the ability to add a SAS/SATA HBA card. In this case, you can replace one disk at a time
 with a larger disk, wait for the resilvering process to incorporate the new disk into the pool completes, then repeat with another disk until all of the disks
@@ -5527,9 +5279,8 @@ have been replaced. This process is slow and places the system in a degraded sta
 earlier version of FreeNAS®, upgrade before attempting this method.
 
 Check and verify that the autoexpand property is enabled **before** attempting to grow the pool. If it is not, the pool will not recognize that the disk
-capacity has increased. By default, this property is enabled in FreeNAS® versions 8.3.1 and higher. To verify the property, use
-`Shell <#1.9.2.Shell|outline>`_
-. This example checks the ZFS volume named *Vol1*::
+capacity has increased. By default, this property is enabled in FreeNAS® versions 8.3.1 and higher. To verify the property, use Shell. This example checks
+the ZFS volume named *Vol1*::
 
 
  zpool get all Vol1
@@ -5639,9 +5390,7 @@ If autoexpansion is not enabled, enable it by specifying the name of the ZFS vol
 
 Verify that autoexpand is now enabled by repeating **zpool get all Vol1**.
 
-You are now ready to replace one drive with a larger drive using the instructions in
-`Replacing a Failed Drive <#1.6.3.12.Replacing a Failed Drive or SSD|outline>`_
-.
+You are now ready to replace one drive with a larger drive using the instructions in Replacing a Failed Drive.
 
 Replace one drive at a time and wait for the resilver process to complete on the replaced drive before replacing the next drive. Once all the drives are
 replaced and the resilver completes, you should see the added space in the pool.
@@ -5953,9 +5702,7 @@ D
 epending upon the amount of data, a scrub can take a long time. Scrubs are I/O intensive and can negatively impact performance. They should be scheduled for
 evenings or weekends to minimize the impact to users.
 
-A ZFS scrub only checks used disk space. To check unused disk space, schedule a
-`S.M.A.R.T. Test <#1.4.6.S.M.A.R.T. Tests|outline>`_
-*Type* of
+A ZFS scrub only checks used disk space. To check unused disk space, schedule a S.M.A.R.T. Test_ *Type* of
 *Long Self-Test* to run once or twice a month.
 
 When you create a volume that is formatted with ZFS, a ZFS scrub is automatically scheduled for you. An entry of the same volume name is added to
@@ -6063,9 +5810,7 @@ this will corrupt the files on the AFP share. Pick the one type of share or serv
 volume, and configure that volume for that one type of share or service. If you need to support multiple types of shares, divide the volume into datasets and
 use one dataset per share.
 
-This section will demonstrate how to create AFP, NFS, and CIFS shares. FTP and SSH configurations are described in
-`Services Configuration <#1.8.Services Configuration|outline>`_
-.
+This section will demonstrate how to create AFP, NFS, and CIFS shares. FTP and SSH configurations are described in Services Configuration.
 
 Apple (AFP) Shares
 ~~~~~~~~~~~~~~~~~~
@@ -6073,9 +5818,7 @@ Apple (AFP) Shares
 FreeNAS® uses the
 `Netatalk <http://netatalk.sourceforge.net/>`_
 AFP server to share data with Apple systems. Configuring AFP shares is a multi-step process that requires you to create or import users and groups, set
-volume/dataset permissions, create the AFP share(s), configure the
-`AFP <#1.8.2.AFP|outline>`_
-service, then enable the AFP service in Services → Control Services.
+volume/dataset permissions, create the AFP share(s), configure the AFP service, then enable the AFP service in Services → Control Services.
 
 This section describes the configuration screen for creating the AFP share. It then provides configuration examples for creating a guest share, configuring
 Time Machine to backup to a dataset on the FreeNAS® system, and for connecting to the share from a Mac OS X client.
@@ -6333,9 +6076,8 @@ mount the share. Once mounted, the share appears as just another directory on th
 software in order to mount an NFS share. On Windows systems, enable Services for NFS in the Ultimate or Enterprise editions or install an NFS client
 application.
 
-**NOTE:** for performance reasons,
-`iSCSI <#1.8.7.iSCSI|outline>`_
-is preferred to NFS shares when FreeNAS is installed on ESXi. If you are considering creating NFS shares on ESXi, read through the performance analysis at
+**NOTE:** for performance reasons, iSCSI is preferred to NFS shares when FreeNAS is installed on ESXi. If you are considering creating NFS shares on ESXi,
+read through the performance analysis at
 `Running ZFS over NFS as a VMware Store <http://blog.laspina.ca/ubiquitous/running-zfs-over-nfs-as-a-vmware-store>`_
 .
 
@@ -6509,9 +6251,8 @@ A better scenario is to do the following:
 
 
 
-#.  In the
-    `permissions <#1.6.3.9.Setting Permissions|outline>`_
-    of the volume/dataset that is being shared, change the owner and group to *nobody* and set the permissions according to your specifications.
+#.  In the permissions_screen of the volume/dataset that is being shared, change the owner and group to *nobody* and set the permissions according to your
+    specifications.
 
 
 
@@ -6674,14 +6415,10 @@ If you receive an error “RPC: Program not registered”, upgrade to the latest
 to clear the NFS cache.
 
 If your clients are receiving “reverse DNS” or errors, add an entry for the IP address of the FreeNAS® system in the “Host name database” field of
-Network →
-`Global Configuration <#1.5.1.Global Configuration|outline>`_
-.
+Network → Global Configuration.
 
 If the client receives timeout errors when trying to mount the share, add the IP address and hostname of the client to the "Host name data base" field of
-Network →
-`Global Configuration <#1.5.1.Global Configuration|outline>`_
-.
+Network → Global Configuration.
 
 Windows (CIFS) Shares
 ~~~~~~~~~~~~~~~~~~~~~
@@ -6698,28 +6435,19 @@ need to create or import users and groups.
 
 This section will demonstrate some common configuration scenarios:
 
-*   If you would like an overview of the configurable parameters, see
-    `Creating CIFS Shares <#1.7.3.1.Creating CIFS Shares|outline>`_
-    .
+*   If you would like an overview of the configurable parameters, see Creating CIFS Shares.
 
 
 
-*   If you would like each user to authenticate before accessing the share, see
-    `Configuring Local User Access <#1.7.3.3.Configuring Local User Access|outline>`_
-    .
+*   If you would like each user to authenticate before accessing the share, see Configuring Local User Access.
 
 
 
-*   If you would like to use Shadow Copies, see
-    `Configuring Shadow Copies <#1.7.3.4.Configuring Shadow Copies|outline>`_
-    .
+*   If you would like to use Shadow Copies, see Configuring Shadow Copies.
 
 
 
-*   If you are having problems accessing your CIFS share, see
-    `Troubleshooting Tip <#1.8.4.1.Troubleshooting Tips|outline>`_
-    `s <#1.8.4.1.Troubleshooting Tips|outline>`_
-    .
+*   If you are having problems accessing your CIFS share, see Troubleshooting Tips.
 
 
 
@@ -6813,8 +6541,7 @@ enable this service?” Click Yes and Services → Control Services will open an
 
 
 **NOTE:** hostname lookups add some time to accessing the CIFS share. If you only use IP addresses, uncheck the “Hostnames lookups” box in Services →
-`CIFS <#1.8.4.CIFS|outline>`_
-.
+CIFS.
 
 If you wish some files on a shared volume to be hidden and inaccessible to users, put a *veto files=* line in the Auxiliary Parameters field. The syntax for
 this line and some examples can be found
@@ -6935,9 +6662,7 @@ Choose a drive letter from the drop-down menu and click the Finish button as sho
 
 **NOTE:** since the share is group writable, any authenticated user can change the data in the share. If you wish to setup shares where a group of users have
 access to some folders but only individuals have access to other folders (where all these folders reside on the same volume), create these directories and set
-their permissions using
-`Shell <#1.9.2.Shell|outline>`_
-. Instructions for doing so can be found at the forum post
+their permissions using Shell. Instructions for doing so can be found at the forum post
 `Set Permission to allow users to share a common folder & have private personal folder <http://forums.freenas.org/showthread.php?1122-Set-Permission-to-allow-users-to-share-a-common-folder-amp-have-private-personal-folder>`_
 .
 
@@ -7069,65 +6794,65 @@ Services Configuration
 The Services section of the GUI allows you to configure, start, and stop the various services that ship with the FreeNAS® system. FreeNAS® supports the
 following built-in services:
 
-*   `AFP <#1.8.3.AFP|outline>`_
+*   AFP
 
 
 
 
-*   `CIFS <#1.8.4.CIFS|outline>`_
+*   CIFS
 
 
 
 
-*   `Directory Services <#1.8.4.Directory Services|outline>`_
+*   Directory Services
 
 
 
 
-*   `Dynamic DNS <#1.8.5.Dynamic DNS|outline>`_
+*   Dynamic DNS_
 
 
 
 
-*   `FTP <#1.8.6. FTP|outline>`_
+*   FTP_
 
 
 
 
-*   `iSCSI <#1.8.7.iSCSI|outline>`_
+*   iSCSI
 
 
 
 
-*   `NFS <#1.8.9.NFS|outline>`_
+*   NFS
 
 
 
 
-*   `Rsync <#1.8.11.Rsync|outline>`_
+*   Rsync_
 
 
 
-*   `S.M.A.R.T. <#1.8.12.S.M.A.R.T.|outline>`_
+*   S.M.A.R.T._
 
 
 
-*   `SNMP <#1.8.13.SNMP|outline>`_
-
-
-
-
-*   `SSH <#1.8.14.SSH|outline>`_
+*   SNMP_
 
 
 
 
-*   `TFTP <#1.8.15.TFTP|outline>`_
+*   SSH_
 
 
 
 
-*   `UPS <#1.8.16.UPS|outline>`_
+*   TFTP
+
+
+
+
+*   UPS_
 
 
 
@@ -7153,18 +6878,14 @@ If a service does not start, go to System → Settings → Advanced and check th
 now show at the bottom of your browser. If you click the console messages area, it will pop-up as a window, allowing you to scroll through the output and to
 copy messages. Watch these messages for errors when you stop and start the problematic service.
 
-If you would like to read the system logs to get more information about a service failure, open
-`Shell <#1.9.2.Shell|outline>`_
-and type **more /var/log/messages**.
+If you would like to read the system logs to get more information about a service failure, open Shell and type **more /var/log/messages**.
 
 AFP
 ~~~
 
 The Apple Filing Protocol (AFP) is a network protocol that offers file services for Mac computers. Before configuring this service, you should first create
-your AFP Shares in Sharing →
-`Apple (AFP) Shares <#1.7.1.Apple (AFP) Shares|outline>`_
-→ Add Apple (AFP) Share. After configuring this service, go to Services → Control Services to start the service. The AFP shares will not be available
-on the network if this service is not running.
+your AFP Shares in Sharing → Apple (AFP) Shares → Add Apple (AFP) Share. After configuring this service, go to Services → Control Services to start
+the service. The AFP shares will not be available on the network if this service is not running.
 
 Starting this service will open the following ports on the FreeNAS® system:
 
@@ -7222,9 +6943,8 @@ you create each user, first create a child dataset for that user. For example, c
 Troubleshooting
 ^^^^^^^^^^^^^^^
 
-If you receive a “Something wrong with the volume's CNID DB” error message, run the following command from
-`Shell <#1.9.2.Shell|outline>`_
-, replacing the path to the problematic AFP share::
+If you receive a “Something wrong with the volume's CNID DB” error message, run the following command from Shell, replacing the path to the problematic
+AFP share::
 
  dbd -rf /path/to/share
 
@@ -7236,10 +6956,9 @@ CIFS
 
 The Common Internet File System (CIFS) is a network protocol that offers file services for (typically) Windows computers. Unix-like systems that provide a
 `CIFS client <http://www.samba.org/samba/GUI/>`_
-can also connect to CIFS shares. Before configuring this service, you should first create your CIFS shares in Sharing →
-`Windows (CIFS) Shares <#1.7.3.Windows (CIFS) Shares|outline>`_
-→ Add Windows (CIFS) Share. After configuring this service, go to Services → Control Services to start the service. The CIFS shares will not be
-available on the network if this service is not running.
+can also connect to CIFS shares. Before configuring this service, you should first create your CIFS shares in Sharing → Windows (CIFS) Shares_ → Add
+Windows (CIFS) Share. After configuring this service, go to Services → Control Services to start the service. The CIFS shares will not be available on the
+network if this service is not running.
 
 **NOTE:** after starting the CIFS service, it may take several minutes for the
 `master browser election <http://www.samba.org/samba/docs/man/Samba-HOWTO-Collection/NetworkBrowsing.html#id2581357>`_
@@ -7421,9 +7140,7 @@ explains this in more detail.
 
 If permissions work for Windows users but not for OS X users, try disabling *Unix Extensions* and restarting the CIFS service.
 
-If the CIFS service will not start, run this command from
-`Shell <#1.9.2.Shell|outline>`_
-to see if there is an error in the configuration::
+If the CIFS service will not start, run this command from Shell to see if there is an error in the configuration::
 
  testparm /usr/local/etc/smb.conf
 
@@ -7475,20 +7192,15 @@ system. Instead, configure the Active Directory service so that it can import th
 shares on the FreeNAS® system.
 
 **NOTE:** if your network contains an NT4 domain controller, or any domain controller containing a version which is earlier than Windows 2000, configure
-`NT4 <#1.8.4.4.NT4|outline>`_
-instead.
+Directory Services → NT4 instead.
 
 Many changes and improvements have been made to Active Directory support within FreeNAS®. If you are not running FreeNAS® 9.3-RELEASE, it is strongly
 recommended that you upgrade before attempting Active Directory integration.
 
 **Before configuring the Active Directory service**, ensure name resolution is properly configured by
 **ping**
-ing the domain name of the Active Directory domain controller from
-`Shell <#1.9.2.Shell|outline>`_
-on the FreeNAS® system. If the **ping** fails, check the DNS server and default gateway settings in Network →
-`Global  <#1.5.1.Global Configuration|outline>`_
-`Configuration <#1.5.1.Global Configuration|outline>`_
-on the FreeNAS® system.
+ing the domain name of the Active Directory domain controller from Shell on the FreeNAS® system. If the **ping** fails, check the DNS server and default
+gateway settings in Network → Global Configuration on the FreeNAS® system.
 
 Next, add a DNS record for the FreeNAS® system on the Windows server and verify that you can **ping** the hostname of the FreeNAS® system from the domain
 controller.
@@ -7497,9 +7209,7 @@ Active Directory relies on Kerberos, which is a time sensitive protocol. This me
 Controller can not be out of sync by more than a few minutes. The best way to ensure that the same time is running on both systems is to configure both
 systems to:
 
-*   use the same NTP server (set in System →
-    `NTP Servers <#1.4.3.NTP Servers|outline>`_
-    on the FreeNAS® system)
+*   use the same NTP server (set in System → NTP Servers on the FreeNAS® system)
 
 
 
@@ -7561,7 +7271,7 @@ display these settings by checking the box “Show advanced fields by default”
 +--------------------------+---------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Kerberos keytab          | browse button | only available in Advanced Mode;                                                                                                                                                                                                     |
 |                          |               | browse to the location of the keytab created using the instructions in                                                                                                                                                               |
-|                          |               | `Using a Keytab <#1.8.4.1.1.Using a Keytab|outline>`_                                                                                                                                                                                |
+|                          |               | Using a Keytab                                                                                                                                                                                                                       |
 |                          |               |                                                                                                                                                                                                                                      |
 +--------------------------+---------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Verbose logging          | checkbox      | only available in Advanced Mode; if checked, logs attempts to join the domain to                                                                                                                                                     |
@@ -7615,9 +7325,7 @@ Active Directory information to be populated to the FreeNAS® system. Once popul
 permissions screen of a volume/dataset. For performance reasons, every available user may not show in the listing. However, it will autocomplete all
 applicable users if you start typing in a username.
 
-You can verify which Active Directory users and groups have been imported to the FreeNAS® system by using these commands within the FreeNAS®
-`Shell <#1.9.2.Shell|outline>`_
-:
+You can verify which Active Directory users and groups have been imported to the FreeNAS® system by using these commands within the FreeNAS® Shell:
 ::
 
  wbinfo -u
@@ -7915,13 +7623,10 @@ password, and machine suffixes.
 
 After configuring the LDAP service, start it in Services → Control Services → Directory Services. If the service will not start, refer to the
 `Common errors encountered when using OpenLDAP Software <http://www.openldap.org/doc/admin24/appendix-common-errors.html>`_
-for common errors and how to fix them. When troubleshooting LDAP, open
-`Shell <#1.9.2.Shell|outline>`_
-and look for error messages in */var/log/auth.log.*
+for common errors and how to fix them. When troubleshooting LDAP, open Shell and look for error messages in */var/log/auth.log.*
 
-To verify that the users have been imported, type **getent passwd** from
-`Shell <#1.9.2.Shell|outline>`_
-. To verify that the groups have been imported, type **getent group**.
+To verify that the users have been imported, type **getent passwd** from Shell. To verify that the groups have been imported, type
+**getent group**.
 
 NIS
 ^^^
@@ -7968,9 +7673,7 @@ options.
 NT4
 ^^^
 
-This service should only be configured if the Windows network's domain controller is running NT4. If it is not, you should configure
-`Active Directory <#1.8.4.1.Active Directory|outline>`_
-instead.
+This service should only be configured if the Windows network's domain controller is running NT4. If it is not, you should configure Active Directory instead.
 
 Figure 8.4e shows the configuration screen that appears when you click Services → Directory Services → NT4. These options are summarized in Table 8.4e.
 
@@ -8068,9 +7771,7 @@ FreeNAS® uses the
 FTP server to provide FTP services. Once the FTP service is configured and started, clients can browse and download data using a web browser or FTP client
 software. The advantage of FTP is that easy-to-use cross-platform utilities are available to manage uploads to and downloads from the FreeNAS® system. The
 disadvantage of FTP is that it is considered to be an insecure protocol, meaning that it should not be used to transfer sensitive files. If you are concerned
-about sensitive data, see
-`Encrypting FTP <#1.8.6.3.Encrypting FTP|outline>`_
-.
+about sensitive data, see Encrypting FTP.
 
 This section provides an overview of the FTP configuration options. It then provides examples for configuring anonymous FTP, specified user access within a
 chroot environment, encrypting FTP connections, and troubleshooting tips.
@@ -8365,13 +8066,9 @@ Specified User Access in chroot
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 If you require your users to authenticate before accessing the data on the FreeNAS® system, you will need to either create a user account for each user or
-import existing user accounts using
-`Active  <#1.8.2.Active Directory|outline>`_
-`Directory <#1.8.4.1.Active Directory|outline>`_
-or
-`LDAP <#1.8.4.2.LDAP|outline>`_
-. If you then create a ZFS dataset for each user, you can chroot each user so that they are limited to the contents of their own home directory. Datasets
-provide the added benefit of configuring a quota so that the size of the user's home directory is limited to the size of the quota.
+import existing user accounts using Active Directory or LDAP. If you then create a ZFS dataset for each user, you can chroot each user so that they are
+limited to the contents of their own home directory. Datasets provide the added benefit of configuring a quota so that the size of the user's home directory
+is limited to the size of the quota.
 
 To configure this scenario:
 
@@ -8458,9 +8155,8 @@ To force encrypted connections, add the following line to Auxiliary Parameters::
 Troubleshooting
 ^^^^^^^^^^^^^^^
 
-The FTP service will not start if it can not resolve the system's hostname to an IP address using DNS. To see if the FTP service is running, open
-`Shell <#1.9.2.Shell|outline>`_
-and issue the command::
+The FTP service will not start if it can not resolve the system's hostname to an IP address using DNS. To see if the FTP service is running, open Shell and
+issue the command::
 
  sockstat -4p 21
 
@@ -8469,9 +8165,7 @@ System → Settings → Advanced, check the box “Show console messages in the 
 switch the FTP service off then back on in the GUI. Watch the console messages at the bottom of the browser for errors.
 
 If the error refers to DNS, either create an entry in your local DNS server with the FreeNAS® system's hostname and IP address or add an entry for the IP
-address of the FreeNAS® system in the “Host name database” field of Network →
-`Global Configuration <#1.5.1.Global Configuration|outline>`_
-.
+address of the FreeNAS® system in the “Host name database” field of Network → Global Configuration.
 
 iSCSI
 ~~~~~
@@ -8509,51 +8203,35 @@ is more than one target per LUN.
 
 In order to configure iSCSI:
 
-#.  Decide if you will use authentication, and if so, whether it will be CHAP or mutual CHAP. If using authentication, create an
-    `authorized access <#1.8.7.1.Authorized Accesses|outline>`_
-    .
+#.  Decide if you will use authentication, and if so, whether it will be CHAP or mutual CHAP. If using authentication, create an authorized access.
 
 
 
-#.  Create either a
-    `device extent or a file extent <#1.8.7.2.1.Adding an Extent|outline>`_
-    to be used as storage.
+#.  Create either a device extent or a file extent to be used as storage.
 
 
 
-#.  Determine which hosts are allowed to connect using iSCSI and create an
-    `initiator <#1.8.7.4.Initiators|outline>`_
-    .
+#.  Determine which hosts are allowed to connect using iSCSI and create an initiator.
 
 
 
-#.  Create at least one
-    `portal <#1.8.7.5.Portals|outline>`_
-    .
+#.  Create at least one portal.
 
 
 
-#.  Review the
-    `target global configuration <#1.8.7.6. Target Global Configuration|outline>`_
-    parameters.
+#.  Review the target global configuration parameters.
 
 
 
-#.  Create a
-    `target <#1.8.7.7.Targets|outline>`_
-    .
+#.  Create a target.
 
 
 
-#.  Associate a
-    `target with an extent <#1.8.7.8.Target/Extents|outline>`_
-    .
+#.  Associate a target with an extent.
 
 
 
-#.  Start the iSCSI service in Services →
-    `Control Services <#1.8.1.Control Services|outline>`_
-    .
+#.  Start the iSCSI service in Services → Control Services.
 
 
 
@@ -8565,9 +8243,7 @@ Authorized Accesses
 If you will be using CHAP or mutual CHAP to provide authentication, you must create an authorized access in Services → ISCSI → Authorized Accesses
 → Add Authorized Access. This screen is shown in Figure 8.7a.
 
-**NOTE:** this screen sets login authentication. This is different from discovery authentication which is set in
-`Target Global Configuration <#1.8.7.5. Target Global Configuration|outline>`_
-.
+**NOTE:** this screen sets login authentication. This is different from discovery authentication which is set in Target Global Configuration.
 
 **Figure 8.7a: Adding an iSCSI Authorized Access**
 
@@ -8627,9 +8303,7 @@ Extents
 
 In iSCSI, the target virtualizes something and presents it as a device to the iSCSI client. That something can be a device extent or a file extent:
 
-**Device extent:** virtualizes an unformatted physical disk, RAID controller,
-`zvol <#1.6.3.6.Creating a zvol|outline>`_
-, zvol snapshot, or an existing
+**Device extent:** virtualizes an unformatted physical disk, RAID controller, zvol, zvol snapshot, or an existing
 `HAST device <http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/disks-hast.html>`_
 .
 
@@ -9161,15 +8835,11 @@ iSCSI boot firmware support. The magic is on the booting host side, meaning that
 `iSCSI SAN Configuration Guide <http://www.vmware.com/pdf/vsphere4/r41/vsp_41_iscsi_san_cfg.pdf>`_
 for details.
 
-If you can see the target but not connect to it, check the discovery authentication settings in
-`Target Global Configuration <#1.8.7.5. Target Global Configuration|outline>`_
-.
+If you can see the target but not connect to it, check the discovery authentication settings in Target Global Configuration.
 
 If the LUN is not discovered by ESXi, make sure that promiscuous mode is set to Accept in the vswitch.
 
-To determine which initiators are connected, type **istgtcontrol info** within
-`Shell <#1.9.2.Shell|outline>`_
-.
+To determine which initiators are connected, type **istgtcontrol info** within Shell.
 
 Growing LUNs
 ^^^^^^^^^^^^
@@ -9182,13 +8852,9 @@ After the LUN is expanded using one of the methods below, use the tools from the
 Zvol Based LUN
 """"""""""""""
 
-Before growing a zvol based LUN, make sure that all initiators are disconnected. Stop the iSCSI service in
-`Control Services <#1.8.1.Control Services|outline>`_
-.
+Before growing a zvol based LUN, make sure that all initiators are disconnected. Stop the iSCSI service in Control Services.
 
-Open
-`Shell <#1.9.2.Shell|outline>`_
-and identify the zvol to be grown::
+Open Shell_and identify the zvol to be grown::
 
  zfs list -t volume
  NAME
@@ -9229,13 +8895,10 @@ You can now start the iSCSI service and allow initiators to connect.
 File Extent Based LUN
 """""""""""""""""""""
 
-Before growing a file extent based LUN, make sure that all initiators are disconnected. Stop the iSCSI service in
-`Control Services <#1.8.1.Control Services|outline>`_
-.
+Before growing a file extent based LUN, make sure that all initiators are disconnected. Stop the iSCSI service in Control Services.
 
-Then, go to Services → iSCSI → File Extents → View File Extents to determine the path of the file extent to grow. Open
-`Shell <#1.9.2.Shell|outline>`_
-to grow the extent. This example grows */mnt/volume1/data* by 2G::
+Then, go to Services → iSCSI → File Extents → View File Extents to determine the path of the file extent to grow. Open Shell to grow the extent.
+This example grows */mnt/volume1/data* by 2G::
 
  truncate -s +2g /mnt/volume1/data
 
@@ -9280,7 +8943,7 @@ Figure 8.8a shows the configuration screen and Table 8.8a summarizes the configu
 | Number of servers      | integer    | run                                                                                                                 |
 |                        |            | **sysctl -n kern.smp.cpus**                                                                                         |
 |                        |            | from                                                                                                                |
-|                        |            | `Shell <#1.9.2.Shell|outline>`_                                                                                     |
+|                        |            | Shell                                                                                     |
 |                        |            | to determine the number; do not exceed the number listed in the output of that command                              |
 |                        |            |                                                                                                                     |
 +------------------------+------------+---------------------------------------------------------------------------------------------------------------------+
@@ -9313,9 +8976,8 @@ Figure 8.8a shows the configuration screen and Table 8.8a summarizes the configu
 Rsync
 ~~~~~
 
-Services → Rsync is used to configure an rsync server when using rsync module mode. See
-`Configuring Rsync Module Mode <#1.4.5.2.Configuring Rsync Module Mode Between Two FreeNAS® Systems|outline>`_
-for a configuration example.
+Services → Rsync is used to configure an rsync server when using rsync module mode. See Configuring Rsync Module Mode Between Two FreeNAS® Systems for a
+configuration example.
 
 This section describes the configurable options for the **rsyncd** service and rsync modules.
 
@@ -9417,15 +9079,12 @@ FreeNAS® uses the
 `smartd(8) <http://smartmontools.sourceforge.net/man/smartd.8.html>`_
 service to monitor disk S.M.A.R.T. data for disk health. To fully configure S.M.A.R.T. you need to:
 
-#.  Schedule when to run the S.M.A.R.T. tests in System → S.M.A.R.T. Tests →
-    `Add S.M.A.R.T. Test <#1.4.5.S.M.A.R.T. Tests|outline>`_
-    .
+#.  Schedule when to run the S.M.A.R.T. tests in System → S.M.A.R.T. Tests → Add S.M.A.R.T. Test.
 
 
 
-#.  Enable or disable S.M.A.R.T. for each disk member of a volume in Volumes →
-    `View Volumes <#1.6.3.7.Viewing Volumes|outline>`_
-    . By default, this is already enabled on all disks that support S.M.A.R.T.
+#.  Enable or disable S.M.A.R.T. for each disk member of a volume in Volumes → View Volumes. By default, this is already enabled on all disks that support
+    S.M.A.R.T.
 
 
 
@@ -9681,12 +9340,11 @@ the following steps.
 
 
 
-#.  Create a home directory within each dataset using
-    `Shell <#1.9.2.Shell|outline>`_
-    . Due to the permissions required by SSH chroot, the user will not have permissions to write to the root of their own dataset until you do this. Since
-    your intention is to limit them to the contents of their home directory, manually create a home directory for each user **within their own dataset**
-    and change the ownership of the directory to the user. Example 8.12a demonstrates the commands used to create a home directory called *user1* for the user
-    account *user1* on dataset
+#.  Create a home directory within each dataset using Shell. Due to the permissions required by SSH chroot, the user will not have permissions to write to the
+    root of their own dataset until you do this. Since your intention is to limit them to the contents of their home directory, manually create a home
+    directory for each user **within their own dataset** and change the ownership of the directory to the user. Example 8.12a demonstrates the commands used
+    to create a home directory called *user1* for the user account
+    *user1* on dataset
     */mnt/volume1/user1*:
 
 
@@ -9744,9 +9402,7 @@ of Network → Global Configuration.
 
 When configuring SSH, always test your configuration as an SSH user account to ensure that the user is limited to what you have configured and that they have
 permission to transfer files within the intended directories. If the user account is experiencing problems, the SSH error messages are usually pretty specific
-to what the problem is. Type the following command within
-`Shell <#1.9.2.Shell|outline>`_
-to read these messages as they occur::
+to what the problem is. Type the following command within Shell to read these messages as they occur::
 
  tail -f /var/log/messages
 
@@ -9909,9 +9565,8 @@ Table 8.14a summarizes the options in the UPS Configuration screen.
 the console.
 
 `upsc(8) <http://www.networkupstools.org/docs/man/upsc.html>`_
-can be used to get status variables from the UPS daemon such as the current charge and input voltage. It can be run from
-`Shell <#1.9.2.Shell|outline>`_
-using the following syntax. The man page gives some other usage examples.
+can be used to get status variables from the UPS daemon such as the current charge and input voltage. It can be run from Shell using the following syntax. The
+man page gives some other usage examples.
 ::
 
  upsc ups@localhost
@@ -9935,10 +9590,8 @@ who prefer to browse for, install, and configure available software using the GU
 that is available. Each application will automatically be installed into its own jail, meaning that this method may not be suitable for users who wish to run
 multiple applications within the same jail.
 
-The
-`Jails <#1.10.Jails|outline>`_
-method provides much more control over software installation but assumes that the user is comfortable working from the command line can and has a good
-understanding of networking basics and software installation on FreeBSD-based systems.
+The Jails method provides much more control over software installation but assumes that the user is comfortable working from the command line can and has a
+good understanding of networking basics and software installation on FreeBSD-based systems.
 
 It is recommended that users skim through both the Plugins and Jails sections in order to become familiar with the features and limitations of each and to
 choose the method that best meets their software needs.
@@ -9952,8 +9605,7 @@ A FreeNAS® PBI is a self-contained application installer which has been designe
 advantages:
 
 *   the FreeNAS® GUI provides a browser for viewing the list of available FreeNAS® PBIs. This list is also available at
-    `Available FreeNAS® PBIs <#1.9.2.Available FreeNAS® PBIs|outline>`_
-    .
+    Available FreeNAS® PBIs.
 
 
 
@@ -9965,9 +9617,7 @@ advantages:
 
 
 
-*   FreeNAS® PBIs can be installed using either the Plugins or the
-    `Jails <#1.10.Jails|outline>`_
-    method.
+*   FreeNAS® PBIs can be installed using either the Plugins or the Jails method.
 
 
 
@@ -9978,12 +9628,9 @@ To install a FreeNAS® PBI using the plugins method, click Plugins. As seen in F
 
 |1000000000000556000001EE3E0B22FB_png|
 
-**NOTE:** if the list of available PBIs is not displayed, open
-`Shell <#1.12.2.Shell|outline>`_
-and verify that the FreeNAS® system can **ping** an address on the Internet. If it cannot, you may have to add a default gateway address and/or DNS server
-address in Network →
-`Global Configuration <#1.5.1.Global Configuration|outline>`_
-.
+**NOTE:** if the list of available PBIs is not displayed, open Shell and verify that the FreeNAS® system can
+**ping** an address on the Internet. If it cannot, you may have to add a default gateway address and/or DNS server address in Network → Global
+Configuration.
 
 Highlight the entry of the PBI you would like to install, then click its Install button. In the example shown in Figure 9.1b, the transmission PBI is selected
 for installation.
@@ -10030,19 +9677,13 @@ with a hyperlink for accessing the software. That hyperlink will not work until 
 
 You should always review a PBI's configuration options before attempting to start it as some PBIs have options that need to be set before their service will
 successfully start. If you have never configured this application before, check the application's website to see what documentation is available. A link to
-the website for each available PBI can be found in
-`Available FreeNAS® PBIs <#1.9.2.Available FreeNAS® PBIs|outline>`_
-.
+the website for each available PBI can be found in Available FreeNAS® PBIs.
 
 If the application requires access to the data stored on the FreeNAS® system, click the entry for the associated jail in the Jails section of the tree and
-add a storage as described
-`here <#1.10.2.2.2.Adding Storage|outline>`_
-.
+add a storage as described in Adding Storage.
 
 If you need to access the shell of the jail containing the application to complete or test your configuration, click the entry for the associated jail in the
-Jails section of the tree. You can then click its shell icon as described in
-`Managing Jails <#1.10.2.1.Managing Jails|outline>`_
-.
+Jails section of the tree. You can then click its shell icon as described in Managing Jails.
 
 Once the configuration is complete, click the red OFF button in the entry for the PBI. If the service successfully starts, it will change to a blue ON. If it
 fails to start, click the jail's shell icon and type **tail /var/log/messages** to see if any errors were logged.
@@ -10264,7 +9905,7 @@ you install software into a Linux jail, install the 32-bit version of the softwa
 
 
 +------------------+-------------------------------------------------------------+-------------------------------------------------------------------------------------+-----------------------------------------------------------------------+
-| **Type of Jail** | FreeNAS® PBI                                             _ | `FreeBSD pkgng package <#1.10.6.1.Installing FreeBSD Packages with pkgng|outline>`_ | `FreeBSD port <#1.10.6.2.Compiling FreeBSD Ports with make|outline>`_ |
+| **Type of Jail** | FreeNAS® PBI                                             _ | FreeBSD pkgng package                                                             _ | FreeBSD port                                                        _ |
 |                  |                                                             |                                                                                     |                                                                       |
 +==================+=============================================================+=====================================================================================+=======================================================================+
 | Plugin           | yes                                                         | yes                                                                                 | yes                                                                   |
@@ -10292,26 +9933,26 @@ installed into that jail.
 
 The rest of this section describes the following:
 
-*   `Jails Configuration <#1.10.2.Jails Configuration|outline>`_
+*   Jails Configuration_
 
 
 
 
-*   `Adding Jails <#1.10.3.Adding Jails|outline>`_
+*   Adding Jails
 
 
 
 
-*   `Jail Templates <#1.10.4.Jail Templates|outline>`_
+*   Jail Templates
 
 
 
-*   `Installing FreeNAS® PBIs <#1.10.4.Installing FreeNAS® PBIs |outline>`_
+*   Installing FreeNAS® PBIs
 
 
 
 
-*   `Installing non-PBI Software <#1.10.6.Installing non-PBI Software |outline>`_
+*   Installing non-PBI Software
 
 
 
@@ -10365,10 +10006,8 @@ When selecting the “Jail Root”, ensure that the size of the selected volume 
 as any software, log files, and data to be stored within each jail. At a bare minimum, budget at least 2GB per jail and do not select a dataset that is less
 than 2GB in size.
 
-**NOTE:** if you plan to
-`add storage <#1.10.3.1.2.Adding Storage|outline>`_
-to a jail, be aware that path size is limited to 88 characters. Make sure that the length of your volume name plus the dataset name plus the jail name does
-not exceed this limit.
+**NOTE:** if you plan to add storage to a jail, be aware that path size is limited to 88 characters. Make sure that the length of your volume name plus the
+dataset name plus the jail name does not exceed this limit.
 
 FreeNAS® will automatically detect and display the “IPv4 Network” that the administrative interface is connected to. This setting is important as the
 IPv4 network must be **ping** able from the FreeNAS® system in order for your jails and any installed software to be accessible . If your network topology
@@ -10389,9 +10028,7 @@ Adding Jails
 
 To create a jail, click Jails → Add Jails to access the screen shown in Figure 10.2a. Table 10.2a summarizes the available options.
 
-**NOTE:** the “Add Jails” menu item will not appear until after you configure Jails →
-`Configuration <#1.10.2.Jails Configuration|outline>`_
-.
+**NOTE:** the “Add Jails” menu item will not appear until after you configure Jails → Configuration.
 
 **Figure 10.2a: Creating a Jail**
 
@@ -10430,8 +10067,8 @@ To create a jail, click Jails → Add Jails to access the screen shown in Figure
 |                           |                |                                                                                                                                                        |
 +---------------------------+----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
 | IPv4 address              | integer        | will be automatically assigned the next free address from the range specified in                                                                       |
-|                           |                | `Jails Configuration <#1.10.1.Jails Configuration|outline>`_                                                                                           |
-|                           |                | ; if you change the default address, make sure it is reachable within the FreeNAS® system's network and is not in use by any other host on the network |
+|                           |                | Jails Configuration;_                                                                                                                                  |
+|                           |                | if you change the default address, make sure it is reachable within the FreeNAS® system's network and is not in use by any other host on the network  |
 |                           |                |                                                                                                                                                        |
 +---------------------------+----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
 | IPv4 netmask              | drop-down menu | select the subnet mask associated with                                                                                                                 |
@@ -10458,7 +10095,7 @@ To create a jail, click Jails → Add Jails to access the screen shown in Figure
 +---------------------------+----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
 | IPv6 address              | integer        | if IPv6 has been configured, will be automatically assigned the next free                                                                              |
 |                           |                | address from the range specified in                                                                                                                    |
-|                           |                | `Jails Configuration <#1.10.1.Jails Configuration|outline>`_                                                                                           |
+|                           |                | Jails Configuration_                                                                                                                                   |
 |                           |                |                                                                                                                                                        |
 |                           |                |                                                                                                                                                        |
 +---------------------------+----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -10552,17 +10189,11 @@ for the jail named *pluginjail* has been clicked.
 
 Click a jail's entry to access its configuration icons. In order, from left to right, these icons are used to:
 
-**Edit Jail:** edit the jail's settings as described in the
-`next section <#1.10.3.1.1.Edit a Jail's Settings|outline>`_
-.
+**Edit Jail:** edit the jail's settings as described in the Edit a Jail's Settings.
 
-**Add Storage:** configure the jail to access an area of storage as described in
-`Adding Storage <#1.10.3.1.2.Adding Storage|outline>`_
-.
+**Add Storage:** configure the jail to access an area of storage as described in Adding Storage.
 
-**Upload Plugin:** only available in a plugin jail. Used to install plugins as described in
-`Installing FreeNAS® PBIs <#1.10.4.Installing FreeNAS® PBIs |outline>`_
-.
+**Upload Plugin:** only available in a plugin jail. Used to install plugins as described in Installing FreeNAS® PBIs.
 
 **Start/Stop:** this icon will vary, depending upon the current running status of the jail. If the jail is currently stopped, the icon will be green and can
 be used to start the jail. If the jail is currently running, the icon will be red and can be used to stop the jail. A stopped jail and its applications are
@@ -10699,11 +10330,7 @@ This means that the workflow for adding storage is usually as follows:
 
 
 
-#.  On the FreeNAS® system, create a
-    `user account <#1.3.2.2.Users|outline>`_
-    and
-    `group account <#1.3.2.1.Groups|outline>`_
-    to match the name of the user and group used by the application in the jail.
+#.  On the FreeNAS® system, create a user account and group account to match the name of the user and group used by the application in the jail.
 
 
 
@@ -10712,10 +10339,9 @@ This means that the workflow for adding storage is usually as follows:
 
 
 
-#.  If the jail should access existing data, edit the
-    `permissions <#1.6.3.10.Setting Permissions|outline>`_
-    of the volume or dataset so that the user and group account has the desired read and write access. If multiple applications or jails are to have access to
-    the same data, you will need to create a separate group and add each needed user account to that group.
+#.  If the jail should access existing data, edit the permissions of the volume or dataset so that the user and group account has the desired read and write
+    access. If multiple applications or jails are to have access to the same data, you will need to create a separate group and add each needed user account
+    to that group.
 
 
 
@@ -10768,7 +10394,7 @@ Beginning with 9.2.0, FreeNAS® uses the
 templating system to provision jails. When you select the type of jail when creating a jail, as seen in Figure 10.2a, you are really choosing which existing
 template to use.
 
-To view the default templates, click Jails → View Jail Templates. A listing of the default templates used by a 9.2.2 system are seen in Figure 10.3a.
+To view the default templates, click Jails → View Jail Templates. A listing of the default templates used by a 9.3 system are seen in Figure 10.3a.
 
 **Figure 10.3a: Listing of Default Jail Templates**
 
@@ -10869,9 +10495,7 @@ Table 10.3a summarizes the fields in this screen.
 Installing FreeNAS® PBIs
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Typically, FreeNAS® PBIs are installed using
-`Plugins <#1.9.Plugins|outline>`_
-as this section of the GUI provides a method for browsing for available PBIs.
+Typically, FreeNAS® PBIs are installed using Plugins as it provides a method for browsing for available PBIs.
 
 However, if a user has created their own plugins jail, FreeNAS® PBIs can be installed into it. Installing a PBI this way requires the user to first
 `download the PBI <http://www.freenas.org/downloads/plugins/9/>`_
@@ -10890,9 +10514,7 @@ Click the “Upload Plugin” button. When prompted, “Browse” to the locatio
 PBI. A status bar will indicate the progress of the installation. Once installed, the application will appear under the Plugins entry of the tree. In the
 example shown in Figure 10.4b, the MiniDLNA plugin has been installed.
 
-You can now configure and manage the installed software as described in
-`Plugins <#1.9.1.Installing a FreeNAS® PBI Using Plugins|outline>`_
-.
+You can now configure and manage the installed software as described in Installing a FreeNAS® PBI Using Plugins.
 
 **Figure 10.4b: FreeNAS PBI Successfully Installed**
 
@@ -11193,9 +10815,7 @@ to provide reporting statistics. The following collectd plugins are enabled in *
 
 
 *   `disk space <https://collectd.org/wiki/index.php/Plugin:DF>`_
-    : displays free and used space for each volume and dataset. However, the disk space used by an individual
-    `zvol <#1.6.3.6.Creating a zvol|outline>`_
-    is not displayed as it is a block device.
+    : displays free and used space for each volume and dataset. However, the disk space used by an individual zvol is not displayed as it is a block device.
 
 
 
@@ -11266,11 +10886,8 @@ Shell provides history (use your up arrow to see previously entered commands and
 **NOTE:** not all of Shell's features render correctly in Chrome. Firefox is the recommended browser for using Shell.
 
 Due to the embedded nature of FreeNAS®, some FreeBSD components are missing and noticeable in Shell. For example, man pages are not included; however, a link
-to the online FreeBSD man pages is available from
-`Help <#1.12.5.Help|outline>`_
-. Most FreeBSD command line utilities should be available in Shell. Additional troubleshooting utilities that are provided by FreeNAS® are described in
-`Useful Command Line Utilities <#1.11.Useful Command Line Utilities|outline>`_
-.
+to the online FreeBSD man pages is available from Help. Most FreeBSD command line utilities should be available in Shell. Additional troubleshooting utilities
+that are provided by FreeNAS® are described in Useful Command Line Utilities.
 
 Reboot
 ~~~~~~
@@ -11278,9 +10895,9 @@ Reboot
 If you click Reboot, you will receive the warning message shown in Figure 12.3a and your browser color will change to red to indicate that you have selected
 an option that will negatively impact users of the FreeNAS® system.
 
-**NOTE:** if any volumes are encrypted, make sure that you have
-`set the passphrase and have copies of the encryption key and the latest recovery key <#1.6.3.4.2.Creating an Encrypted Volume|outline>`_
-before performing a reboot.  **Without these, you will not be able to unlock the encrypted volume after the reboot.**
+**NOTE:** if any volumes are encrypted, make sure that you have set the passphrase and have copies of the encryption key and the latest recovery key using the
+instructions in Creating an Encrypted Volume_ before performing a reboot.
+**Without these, you will not be able to unlock the encrypted volume after the reboot.**
 
 **Figure 12.3a: Reboot Warning Message**
 
@@ -11288,9 +10905,8 @@ before performing a reboot.  **Without these, you will not be able to unlock the
 |100000000000025A00000181AFAC67DC_png|
 
 If a scrub or resilver is in progress when a reboot is requested, an additional warning will ask you to make sure that you wish to proceed. In this case, it
-is recommended to "Cancel" the reboot request and to periodically run **zpool status** from
-`Shell <#1.12.2.Shell|outline>`_
-until it is verified that the scrub or resilver process is complete. Once complete, the reboot request can be re-issued.
+is recommended to "Cancel" the reboot request and to periodically run **zpool status** from Shell until it is verified that the scrub or resilver process is
+complete. Once complete, the reboot request can be re-issued.
 
 Click the Cancel button if you wish to cancel the reboot request. Otherwise, click the Reboot button to reboot the system. Rebooting the system will
 disconnect all clients, including the web administration GUI. The URL in your web browser will change to add */system/reboot/* to the end of the IP address.
@@ -11312,9 +10928,8 @@ an option that will negatively impact users of the FreeNAS® system.
 |100000000000026F000001988EEC0562_png|
 
 If a scrub or resilver is in progress when a shutdown is requested, an additional warning will ask you to make sure that you wish to proceed. In this case, it
-is recommended to “Cancel” the shutdown request and to periodically run **zpool status** from
-`Shell <#1.12.2.Shell|outline>`_
-until it is verified that the scrub or resilver process is complete. Once complete, the shutdown request can be re-issued.
+is recommended to “Cancel” the shutdown request and to periodically run **zpool status** from Shell_ until it is verified that the scrub or resilver
+process is complete. Once complete, the shutdown request can be re-issued.
 
 Click the “Cancel” button if you wish to cancel the shutdown request. Otherwise, click the “Shutdown” button to halt the system. Shutting down the
 system will disconnect all clients, including the web administration GUI, and will power off the FreeNAS® system. You will need physical access to the
@@ -11420,32 +11035,32 @@ describe your error message or the function that you are trying to implement.
 
 The rest of this section discusses the following resources which are available to FreeNAS® users:
 
-*   `Website and Social Media <#1.10.1.Website and Social Media|outline>`_
+*   Website and Social Media_
 
 
 
 
-*   `Forums <#1.10.5.Forums|outline>`_
+*   Forums
 
 
 
 
-*   `Support Database <#1.12.2.Support Database|outline>`_
+*   Support Database_
 
 
 
 
-*   `IRC <#1.10.3.IRC|outline>`_
+*   IRC
 
 
 
 
-*   `Mailing Lists <#1.10.4.Mailing Lists|outline>`_
+*   Mailing Lists
 
 
 
 
-*   `Professional Support <#1.10.7.Professional Support|outline>`_
+*   Professional Support
 
 
 
@@ -11839,71 +11454,49 @@ Several command line utilities which are provided with FreeNAS® are demonstrate
 
 The following utilities can be used for benchmarking and performance testing:
 
-*   `Iperf <#1.11.1.Iperf|outline>`_
-    **:** used for measuring maximum TCP and UDP bandwidth performance
+*   **Iperf**: used for measuring maximum TCP and UDP bandwidth performance
 
 
 
-*   `Netperf <#1.11.2.Netperf|outline>`_
-    **:**
-    a tool for measuring network performance
+*   **Netperf**: a tool for measuring network performance
 
 
 
-*   `IOzone <#1.11.2.IOzone|outline>`_
-    **:**
-    filesystem benchmark utility used to perform a broad filesystem analysis
+*   **IOzone**: filesystem benchmark utility used to perform a broad filesystem analysis
 
 
 
-*   `arcstat.py  <#1.11.3.arcstat|outline>`_
-    `and  <#1.11.3.arcstat|outline>`_
-    `arc_summary.py <#1.11.3.arcstat|outline>`_
-    **:**
-    used to gather ZFS ARC statistics
+*   **arcstat.py**_and
+    **arc_summary.py**: used to gather ZFS ARC statistics
 
 
 
-*   `XDD <#1.11.4.XDD|outline>`_
-    **:**
-    a tool for measuring and characterizing disk subsystem I/O
+*   **XDD**: a tool for measuring and characterizing disk subsystem I/O
 
 
 
 The following utilities are specific to RAID controllers:
 
-*   `tw_cli <#1.11.5.tw_cli|outline>`_
-    **:**
-    used to monitor and maintain 3ware RAID controllers
+*   **tw_cli**:_used to monitor and maintain 3ware RAID controllers
 
 
 
-*   `MegaCli <#1.11.6.MegaCli|outline>`_
-    **:**
-    used to configure and manage LSI MegaRAID SAS family of RAID controllers
+*   **MegaCli**:_used to configure and manage LSI MegaRAID SAS family of RAID controllers
 
 
 
 
 This section also describes the following utilities:
 
-*   `freenas-debug <#1.11.8.freenas-debug|outline>`_
-    **:**
-    the backend used to dump FreeNAS® debugging information
-    ** **
+*   **freenas-debug**: the backend used to dump FreeNAS® debugging information
 
 
 
-*   `tmux <#1.11.9.tmux|outline>`_
-    **:**
-    a terminal multiplexer similar to GNU screen
-    ** **
+*   **tmux**: a terminal multiplexer similar to GNU screen
 
 
 
-*   `Dmidecode <#1.11.11.Dmidecode|outline>`_
-    **:**
-    reports information about system hardware as described in the system's BIOS
+*   **Dmidecode**: reports information about system hardware as described in the system's BIOS
 
 
 
@@ -11932,9 +11525,7 @@ To start xjperf on Mac OS X, Linux, or BSD, unzip the downloaded file, **cd** to
 **chmod u+x jperf.sh**, and run
 **./jperf.sh**.
 
-Once the client is ready, you need to start the Iperf server on FreeNAS®. To see the available server options, open
-`Shell <#1.9.2.Shell|outline>`_
-and type::
+Once the client is ready, you need to start the Iperf server on FreeNAS®. To see the available server options, open Shell and type::
 
  iperf --help | more
  Usage: iperf [-s|-c host] [options]
@@ -12111,10 +11702,8 @@ IOzone
 is a disk and filesystem benchmarking tool. It can be used to test file I/O performance for the following operations: read, write, re-read, re-write, read
 backwards, read strided, fread, fwrite, random read, pread, mmap, aio_read, and aio_write.
 
-FreeNAS® ships with IOzone, meaning that it can be run from
-`Shell <#1.9.2.Shell|outline>`_
-. When using IOzone on FreeNAS®, **cd** to a directory in a volume that you have permission to write to, otherwise you will get an error about being unable
-to write the temporary file.
+FreeNAS® ships with IOzone, meaning that it can be run from Shell. When using IOzone on FreeNAS®, **cd** to a directory in a volume that you have permission
+to write to, otherwise you will get an error about being unable to write the temporary file.
 
 Before using IOzone, read through the
 `IOzone documentation PDF <http://www.iozone.org/docs/IOzone_msword_98.pdf>`_
@@ -12289,9 +11878,7 @@ In particular, the value of pre-fetching depends upon the amount of memory and t
 Using the Scripts
 ^^^^^^^^^^^^^^^^^
 
-FreeNAS® provides two command line scripts which an be manually run from
-`Shell <#1.9.2.Shell|outline>`_
-:
+FreeNAS® provides two command line scripts which an be manually run from Shell:
 
 *   **arc_summary.py:** provides a summary of the statistics
 
@@ -12550,9 +12137,7 @@ changes first at the command line using **sysctl**. For example, to disable pre-
  vfs.zfs.prefetch_disable: 0 -> 1
 
 The output will indicate the old value followed by the new value. If the change is not beneficial, change it back to the original value. If the change turns
-out to be beneficial, you can make it permanent by creating a
-`tunable <#1.4.9.Tunables|outline>`_
-.
+out to be beneficial, you can make it permanent by creating a Tunable.
 
 XDD
 ~~~
@@ -12690,10 +12275,8 @@ Before using this command, read its
 `man page <http://www.cyberciti.biz/files/tw_cli.8.html>`_
 as it describes the terminology and provides some usage examples.
 
-If you type **tw_cli** in
-`Shell <#1.9.2.Shell|outline>`_
-, the prompt will change, indicating that you have entered interactive mode where you can run all sorts of maintenance commands on the controller and its
-arrays.
+If you type **tw_cli** in Shell, the prompt will change, indicating that you have entered interactive mode where you can run all sorts of maintenance commands
+on the controller and its arrays.
 
 Alternately, you can specify one command to run. For example, to view the disks in the array::
 
@@ -12785,13 +12368,10 @@ freenas-debug
 ~~~~~~~~~~~~~
 
 The FreeNAS® GUI provides an option to save debugging information to a text file using System → Settings →
-`Advanced <#1.4.6.2.Advanced Tab|outline>`_
-→ Save Debug. This debugging information is created by the **freenas-debug** command line utility and a copy of the information is saved to
+Advanced → Save Debug. This debugging information is created by the **freenas-debug** command line utility and a copy of the information is saved to
 */var/tmp/fndebug*.
 
-Using
-`Shell <#1.9.2.Shell|outline>`_
-, you can run this command manually to gather the specific debugging information that you need. To see the available options, type::
+Using Shell, you can run this command manually to gather the specific debugging information that you need. To see the available options, type::
 
  freenas-debug
  usage: /usr/local/bin/freenas-debug <options>
@@ -12874,17 +12454,15 @@ As an open source community, FreeNAS® relies on the input and expertise of its 
 community, your contributions benefit everyone who uses FreeNAS®.
 
 This section describes some areas of participation to get you started. It is by no means an exhaustive list. If you have an idea that you think would benefit
-the FreeNAS® community, bring it up on one of the resources mentioned in
-`FreeNAS® Support Resources <#1.11.FreeNAS® Support Resources|outline>`_
-.
+the FreeNAS® community, bring it up on one of the resources mentioned in FreeNAS® Support Resources.
 
 This section demonstrates how you can:
 
-*   `Assist with Localization  <#1.12.1.Assist with Localization |outline>`_
+*   Assist with Localization
 
 
 
-*   `Test Upcoming Versions <#1.13.3.Test an Upcoming Version|outline>`_
+*   Test Upcoming Versions
 
 
 
@@ -12939,14 +12517,11 @@ Simply type in the translated text and click the Submit button to save your chan
 Test an Upcoming Version
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Prior to any release, there is a beta period where testing snapshots will be announced on the FreeNAS® website and
-`social media sites <#1.11.1.Website and Social Media|outline>`_
-. This beta period is meant to provide users an opportunity to test the upcoming release and to provide feedback on bugs and errors so that they can be fixed
-prior to release. Feedback can be sent to the
+Prior to any release, there is a beta period where testing snapshots will be announced on the FreeNAS® website and social media sites. This beta period is
+meant to provide users an opportunity to test the upcoming release and to provide feedback on bugs and errors so that they can be fixed prior to release.
+Feedback can be sent to the
 `Freenas-testing mailing list <http://lists.freenas.org/mailman/listinfo/freenas-testing>`_
-or a
-`bug report can be submitted <https://bugs.freenas.org/projects/freenas>`_
-.
+or a bug report can be submitted.
 
 Rolling Your Own Testing Snapshot
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -12954,7 +12529,7 @@ Rolling Your Own Testing Snapshot
 Users who wish to create their own custom ISO for testing purposes can download and compile the latest FreeNAS® source from the github repository.
 
 In order to build your own testing snapshot, you will need to install
-`FreeBSD 9.2 <http://www.freebsd.org/releases/9.2R/announce.html>`_
+`FreeBSD 9.3 <http://www.freebsd.org/releases/9.3R/announce.html>`_
 in a virtual environment or on a test system. If you are using a virtual environment, a 64-bit system with at least 4 GB of RAM is recommended. Download and
 `install <http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/bsdinstall.html>`_
 the FreeBSD version (i386 or amd64) that matches the architecture that you wish to build.
@@ -13001,7 +12576,7 @@ Building a Local Copy of the APIs
 If you plan to use the APIs, it is recommended that you build a local HTML copy of the API documentation so that you can easily determine which resources are
 available and learn more about how each resource works. This section demonstrates how to install the software and source needed to build the documentation
 using a
-`FreeBSD 9.2 <https://www.freebsd.org/releases/9.2R/announce.html>`_
+`FreeBSD 9.3 <https://www.freebsd.org/releases/9.3R/announce.html>`_
 system. Users of other operating systems will need to find and install the equivalent packages for their operating system.
 
 On a FreeBSD system, login as root and install the necessary software::
@@ -13044,10 +12619,11 @@ A Simple API Example
 The *freenas/examples/api/* directory contains some API usage examples. This section provides a walk-through of the
 *freenas/examples/api/newuser.py* script, shown below, as it provides a simple example that creates a user.
 
-In order to create a customized script based on this example, you will need a running FreeNAS® 9.2.0 system. If you would like to test the scripts directly
-on the FreeNAS® system, create a user account. When creating this user account, select an existing volume or dataset for the user's "Home Directory". Once
-the user is created, start the SSH service using Services → Control Services. That user will now be able to **ssh** to the IP address of the FreeNAS®
-system in order to create and run scripts. Alternately, you can test your scripts on any system that has the software mentioned in the previous section installed.
+In order to create a customized script based on this example, you will need a FreeNAS® system running at least version 9.2.0. If you would like to test the
+scripts directly on the FreeNAS® system, create a user account. When creating this user account, select an existing volume or dataset for the user's "Home
+Directory". Once the user is created, start the SSH service using Services → Control Services. That user will now be able to **ssh** to the IP address of
+the FreeNAS® system in order to create and run scripts. Alternately, you can test your scripts on any system that has the software mentioned in the previous
+section installed.
 
 To customize this script, copy the contents of this example into a filename that ends in *.py*. The text that is highlighted in red below should be modified
 in your copy in order to match the needs of the user being created. The text in black should remain as-is. After saving your changes, run the script by typing
