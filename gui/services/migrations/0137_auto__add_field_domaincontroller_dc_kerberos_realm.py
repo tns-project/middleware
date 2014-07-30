@@ -7,6 +7,10 @@ from django.db import models
 
 class Migration(SchemaMigration):
 
+    depends_on = (
+        ('directoryservice', '0010_auto__add_kerberoskeytab__add_kerberosrealm.py'),
+    )
+
     def forwards(self, orm):
         # Adding field 'DomainController.dc_kerberos_realm'
         db.add_column(u'services_domaincontroller', 'dc_kerberos_realm',
