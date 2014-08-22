@@ -10,7 +10,7 @@ os.system('rm *.pyc')
 headers = conn.headers
 auth = conn.auth
 payload = {
-	  "cifs_srv_hostlookup": "false"
+          "cifs_srv_hostlookup": "false"
 }
 url = conn.url + 'services/cifs/' 
 
