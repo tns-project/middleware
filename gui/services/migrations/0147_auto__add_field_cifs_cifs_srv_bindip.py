@@ -9,9 +9,12 @@ class Migration(SchemaMigration):
 
     def forwards(self, orm):
         # Adding field 'CIFS.cifs_srv_bindip'
-        db.add_column(u'services_cifs', 'cifs_srv_bindip',
-                      self.gf('django.db.models.fields.CharField')(max_length=250, null=True, blank=True),
+        try:
+            db.add_column(u'services_cifs', 'cifs_srv_bindip',
+                self.gf('django.db.models.fields.CharField')(max_length=250, null=True, blank=True),
                       keep_default=False)
+        except:
+            pass
 
 
     def backwards(self, orm):
