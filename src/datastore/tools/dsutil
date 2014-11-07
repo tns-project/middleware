@@ -1,9 +1,37 @@
 #!/usr/bin/env python
+#+
+# Copyright 2014 iXsystems, Inc.
+# All rights reserved
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted providing that the following conditions
+# are met:
+# 1. Redistributions of source code must retain the above copyright
+#    notice, this list of conditions and the following disclaimer.
+# 2. Redistributions in binary form must reproduce the above copyright
+#    notice, this list of conditions and the following disclaimer in the
+#    documentation and/or other materials provided with the distribution.
+#
+# THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+# IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+# WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+# ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+# DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+# OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+# HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+# STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
+# IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+# POSSIBILITY OF SUCH DAMAGE.
+#
+#####################################################################
+
 from __future__ import print_function
 import argh
 import json
 import sys
 import datastore
+from datastore.config import ConfigStore
 
 DEFAULT_CONFIGFILE = '/conf/middleware.conf'
 ds = None
@@ -48,9 +76,11 @@ def json_select(obj, selector=None):
 
     return result
 
-def create(name):
+@argh.arg('--pkey')
+@argh.arg('--type')
+def create(name, pkey='uuid', type='config'):
     try:
-        ds.collection_create(name)
+        ds.collection_create(name, pkey_type=pkey, attributes={'type': type})
     except datastore.DatastoreException:
         print("err")
 
@@ -83,14 +113,19 @@ def query(name, filter, select=None, sort=None, limit=None):
     for row in ds.query(name, params, sort=sort, limit=limit):
         print(json.dumps(json_select(row, select)))
 
-def config_list(key, mask=None):
-    pass
+
+def config_list(key=None):
+    cfg = ConfigStore(ds)
+    for row in cfg.list_children(key):
+        print("{0} = {1}".format(row.id, json.dumps(row.data)))
 
 def config_get(key):
-    pass
+    cfg = ConfigStore(ds)
+    print(json.dumps(cfg.get(key)))
 
-def config_set(key):
-    pass
+def config_set(key, value):
+    cfg = ConfigStore(ds)
+    cfg.set(key, json.loads(value))
 
 def main():
     parser = argh.ArghParser()
