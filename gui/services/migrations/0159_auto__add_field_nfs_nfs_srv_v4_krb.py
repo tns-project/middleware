@@ -10,7 +10,7 @@ class Migration(SchemaMigration):
     def forwards(self, orm):
         # Adding field 'NFS.nfs_srv_v4_krb'
         db.add_column(u'services_nfs', 'nfs_srv_v4_krb',
-                      self.gf('django.db.models.fields.BooleanField')(default=False),
+                      self.gf('django.db.models.fields.BooleanField')(default=0),
                       keep_default=False)
 
 
