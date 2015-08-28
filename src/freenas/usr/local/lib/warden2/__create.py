@@ -57,6 +57,7 @@ def __create_jail(args):
         ['/usr/local/sbin/iocage',
          'create',
          'tag={0}'.format(args.tag),
+         'vnet=off',
          'ip4_addr={0}'.format(args.ip4),
          'boot={0}'.format(args.boot),
          'release={0}'.format(args.release)])
