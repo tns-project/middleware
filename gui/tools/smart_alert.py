@@ -24,51 +24,29 @@
 # OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 # SUCH DAMAGE.
 #
-
-import cPickle as pickle
 import os
+import sys
 
-from lockfile import LockFile, LockTimeout
+if '/usr/local/www' not in sys.path:
+    sys.path.insert(0, '/usr/local/www')
 
-SMART_FILE = '/tmp/.smartalert'
+from freenasUI.services.utils import SmartAlert
 
 
 def main():
-
-    lock = LockFile(SMART_FILE)
-    while not lock.i_am_locking():
-        try:
-            lock.acquire(timeout=5)
-        except LockTimeout:
-            lock.break_lock()
-
-    data = {}
-    if os.path.exists(SMART_FILE):
-        with open(SMART_FILE, 'rb') as f:
-            try:
-                data = pickle.loads(f.read())
-            except:
-                pass
-
     device = os.environ.get('SMARTD_DEVICE')
     if device is None:
-        lock.release()
         return
-
-    if device not in data:
-        data[device] = []
 
     message = os.environ.get('SMARTD_MESSAGE')
     if message is None:
-        lock.release()
         return
-    if message not in data[device]:
-        data[device].append(message)
 
-    with open(SMART_FILE, 'wb') as f:
-        f.write(pickle.dumps(data))
-
-    lock.release()
+    with SmartAlert() as sa:
+        if device not in sa.data:
+            sa.data[device] = []
+        if message not in sa.data[device]:
+            sa.data[device].append(message)
 
 
 if __name__ == '__main__':
