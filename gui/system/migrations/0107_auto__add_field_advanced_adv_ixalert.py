@@ -32,6 +32,8 @@ class Migration(SchemaMigration):
             'adv_debugkernel': ('django.db.models.fields.BooleanField', [], {'default': 'False'}),
             'adv_fqdn_syslog': ('django.db.models.fields.BooleanField', [], {'default': 'False'}),
             'adv_graphite': ('django.db.models.fields.CharField', [], {'default': "''", 'max_length': '120', 'blank': 'True'}),
+            'adv_ixalert': ('django.db.models.fields.BooleanField', [], {
+'default': 'True'}),
             'adv_motd': ('django.db.models.fields.TextField', [], {'default': "'Welcome'", 'max_length': '1024'}),
             'adv_periodic_notifyuser': ('freenasUI.freeadmin.models.fields.UserField', [], {'default': "'root'", 'max_length': '120'}),
             'adv_powerdaemon': ('django.db.models.fields.BooleanField', [], {'default': 'False'}),
