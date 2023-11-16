@@ -9,6 +9,7 @@ import json
 import sqlalchemy as sa
 
 from alembic import op
+from sqlalchemy.engine.reflection import Inspector
 from sqlalchemy.sql import text
 
 
@@ -19,6 +20,11 @@ depends_on = None
 
 
 def upgrade():
+    conn = op.get_bind()
+    inspector = Inspector.from_engine(conn)
+    if 'reporting_exporters' in inspector.get_table_names():
+        return  # Skip if already migrated
+
     op.create_table(
         'reporting_exporters',
         sa.Column('id', sa.Integer(), nullable=False),
@@ -28,8 +34,6 @@ def upgrade():
         sa.Column('attributes', sa.TEXT(), nullable=False),
         sa.PrimaryKeyConstraint('id', name=op.f('pk_reporting_exports'))
     )
-
-    conn = op.get_bind()
 
     for graphite_ip in filter(lambda ip: bool(ip[0]), conn.execute('SELECT graphite FROM system_reporting').fetchall()):
         attributes = {
