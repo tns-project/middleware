@@ -1,4 +1,4 @@
-"""empty message
+"""Merge
 
 Revision ID: 3cb1ccef4ade
 Revises: d7243bc7bab9, 423e4c21c28d
